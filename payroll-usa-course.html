@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll USA — Curso Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent: #00e5b4;
+    --accent2: #3b82f6;
+    --accent3: #f59e0b;
+    --text: #e8f0fe;
+    --muted: #6b7a99;
+    --border: #1f2e4a;
+    --green: #10b981;
+    --red: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,180,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,180,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    text-align: center;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,229,180,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,180,0.1);
+    border: 1px solid rgba(0,229,180,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-inline: auto;
+    line-height: 1.7;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===================== LAYOUT ===================== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===================== MODULES GRID ===================== */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .module-card:hover {
+    border-color: rgba(0,229,180,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+
+  .module-card:hover::before { transform: scaleX(1); }
+
+  .module-card.active {
+    border-color: rgba(0,229,180,0.5);
+    background: var(--surface2);
+    box-shadow: 0 0 0 1px rgba(0,229,180,0.2), 0 16px 40px rgba(0,0,0,0.3);
+  }
+
+  .module-card.active::before { transform: scaleX(1); }
+
+  .module-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .module-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .module-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .module-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .module-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(0,229,180,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,180,0.2);
+  }
+
+  /* ===================== CONTENT PANEL ===================== */
+  .content-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 60px;
+    display: none;
+    animation: slideIn 0.35s ease;
+  }
+
+  .content-panel.visible { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface2);
+  }
+
+  .panel-icon { font-size: 2rem; }
+
+  .panel-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .panel-header .module-num { margin: 0; }
+
+  .panel-body { padding: 32px; }
+
+  /* Lesson styles */
+  .lesson-block {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lesson-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .lesson-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lesson-block h3::before {
+    content: '';
+    display: block;
+    width: 4px; height: 18px;
+    background: linear-gradient(var(--accent), var(--accent2));
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .lesson-block p {
+    color: #b0bcd4;
+    line-height: 1.75;
+    font-size: 0.93rem;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 12px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  thead tr {
+    background: rgba(0,229,180,0.08);
+  }
+
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(31,46,74,0.5);
+    color: #b0bcd4;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Code / formula blocks */
+  .formula {
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+
+  .formula .comment { color: var(--muted); }
+
+  /* Info boxes */
+  .info-box {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .info-box.tip { background: rgba(0,229,180,0.07); border: 1px solid rgba(0,229,180,0.2); color: #a0f0dc; }
+  .info-box.warning { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.25); color: #fcd56a; }
+  .info-box.danger { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; }
+
+  .info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* Example calc */
+  .calc-example {
+    background: #0d1526;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .calc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+  }
+
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row .label { color: var(--muted); }
+  .calc-row .value { font-family: 'DM Mono', monospace; color: var(--text); }
+  .calc-row.total .label { color: var(--text); font-weight: 600; }
+  .calc-row.total .value { color: var(--accent); font-size: 1rem; font-weight: 600; }
+  .calc-row.deduct .value { color: var(--red); }
+  .calc-row.net .value { color: var(--green); font-size: 1.05rem; }
+
+  /* Tag pills */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Quiz */
+  .quiz-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+  .quiz-opt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-opt:hover { border-color: rgba(0,229,180,0.35); background: rgba(0,229,180,0.04); }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(16,185,129,0.08); color: #6ee7b7; }
+  .quiz-opt.wrong { border-color: var(--red); background: rgba(239,68,68,0.08); color: #fca5a5; }
+
+  .opt-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+  .quiz-feedback.fail { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+
+  /* Progress bar */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .progress-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .progress-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .progress-bar {
+    background: var(--border);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pdot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: grid;
+    place-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .pdot.visited { background: rgba(0,229,180,0.15); color: var(--accent); border: 1px solid rgba(0,229,180,0.3); }
+  .pdot.active { background: var(--accent); color: var(--bg); font-weight: 600; }
+
+  /* Nav buttons */
+  .nav-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-ghost:hover { border-color: rgba(0,229,180,0.3); color: var(--text); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #00b890);
+    color: var(--bg);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,229,180,0.3); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 40px; }
+    .panel-body { padding: 20px; }
+    .panel-header { padding: 20px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">💻 Curso Completo · 8 Módulos · Nivel Fundamentos → Avanzado</div>
+  <h1>Payroll en<br><span>Estados Unidos</span><br>desde Cero</h1>
+  <p>Domina el procesamiento de nómina americana: cálculos, impuestos federales, formularios IRS y software profesional.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Módulos</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Lecciones</div></div>
+    <div class="stat"><div class="stat-num">Quiz</div><div class="stat-label">por módulo</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Práctico</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <div class="progress-title">Tu Progreso</div>
+      <div class="progress-pct" id="pctLabel">0%</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-dots" id="dots"></div>
+  </div>
+
+  <!-- MODULES GRID -->
+  <div class="section-label">// Temario</div>
+  <div class="section-title">Elige un módulo para comenzar</div>
+
+  <div class="modules-grid" id="modulesGrid"></div>
+
+  <!-- CONTENT PANEL -->
+  <div class="content-panel" id="contentPanel">
+    <div class="panel-header">
+      <div class="panel-icon" id="panelIcon"></div>
+      <div>
+        <div class="module-num" id="panelNum"></div>
+        <h2 id="panelTitle"></h2>
+      </div>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+
+</div>
+
+<script>
+const modules = [
+  {
+    icon: "📋",
+    title: "Introducción al Payroll en USA",
+    tag: "Fundamentos",
+    desc: "Entiende qué es payroll, sus responsabilidades legales y el ciclo completo de nómina.",
+    content: `
+      <div class="lesson-block">
+        <h3>¿Qué es el Payroll?</h3>
+        <p>El <strong>payroll</strong> (nómina) es el proceso mediante el cual una empresa calcula y distribuye la compensación a sus empleados. Incluye salarios, retención de impuestos, beneficios y el cumplimiento con el IRS (Internal Revenue Service) y agencias estatales.</p>
+        <div class="info-box tip"><span class="info-icon">💡</span>En USA, las empresas son legalmente responsables de calcular y retener correctamente los impuestos de sus empleados. Un error puede resultar en penalidades significativas.</div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>El Ciclo de Payroll</h3>
+        <p>El proceso de nómina sigue un ciclo que se repite cada período de pago:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Paso</th><th>Acción</th><th>Responsable</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Recopilar horas trabajadas / salario</td><td>HR / Manager</td></tr>
+            <tr><td>2</td><td>Calcular salario bruto</td><td>Payroll Admin</td></tr>
+            <tr><td>3</td><td>Aplicar deducciones y retenciones</td><td>Payroll Admin</td></tr>
+            <tr><td>4</td><td>Calcular salario neto (take-home pay)</td><td>Payroll Admin</td></tr>
+            <tr><td>5</td><td>Emitir cheques / depósito directo</td><td>Payroll/Finance</td></tr>
+            <tr><td>6</td><td>Reportar al IRS y agencias estatales</td><td>Payroll Admin</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Frecuencias de Pago Comunes</h3>
+        <div class="tag-row">
+          <span class="tag">Weekly (52x/año)</span>
+          <span class="tag">Bi-weekly (26x/año)</span>
+          <span class="tag">Semi-monthly (24x/año)</span>
+          <span class="tag">Monthly (12x/año)</span>
+        </div>
+        <div class="info-box warning"><span class="info-icon">⚠️</span>La frecuencia bi-weekly (cada dos semanas) es la más común en USA, usada por ~43% de las empresas. No confundir con semi-monthly.</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="0">
+        <div class="quiz-q">❓ ¿Cuál es la frecuencia de pago más común en Estados Unidos?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> Weekly (semanal)</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">B</span> Bi-weekly (cada 2 semanas)</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">C</span> Monthly (mensual)</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> Semi-monthly</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-primary" onclick="openModule(1)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "👔",
+    title: "Tipos de Empleados: W-2 vs 1099",
+    tag: "Clasificación",
+    desc: "Aprende las diferencias críticas entre empleados y contratistas independientes.",
+    content: `
+      <div class="lesson-block">
+        <h3>Employee vs Independent Contractor</h3>
+        <p>Una de las decisiones más importantes en payroll es clasificar correctamente a los trabajadores. La misclassification (clasificación incorrecta) puede resultar en multas del IRS de hasta $1,000 por trabajador y responsabilidad por impuestos no pagados.</p>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Tabla Comparativa</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Criterio</th><th>W-2 Employee</th><th>1099 Contractor</th></tr></thead>
+          <tbody>
+            <tr><td>Control del trabajo</td><td>Empresa controla cómo/cuándo</td><td>Contratista decide cómo</td></tr>
+            <tr><td>Herramientas/equipo</td><td>Empresa provee</td><td>Contratista usa los suyos</td></tr>
+            <tr><td>Exclusividad</td><td>Generalmente exclusivo</td><td>Puede trabajar para varios</td></tr>
+            <tr><td>Impuestos retenidos</td><td>✅ Sí (Federal, State, FICA)</td><td>❌ No (paga el contratista)</td></tr>
+            <tr><td>Beneficios (health, 401k)</td><td>Aplica generalmente</td><td>No aplica</td></tr>
+            <tr><td>Formulario de impuestos</td><td>W-2</td><td>1099-NEC</td></tr>
+            <tr><td>Self-employment tax</td><td>❌ No</td><td>✅ 15.3%</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>El Test ABC (en varios estados)</h3>
+        <p>Algunos estados como California usan el "ABC Test" para determinar si alguien es empleado. Para ser contratista independiente, se deben cumplir <em>los tres criterios</em>:</p>
+        <div class="formula">
+A → Libre del control y dirección de la empresa<br>
+B → Realiza trabajo <span class="comment">fuera del negocio habitual</span> de la empresa<br>
+C → Habitualmente establecido como negocio independiente
+        </div>
+        <div class="info-box danger"><span class="info-icon">🚨</span>California AB5 (2020) endureció los criterios. Muchos "gig workers" pasaron a ser clasificados como employees. Siempre verificar las leyes del estado.</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="1">
+        <div class="quiz-q">❓ Un diseñador trabaja exclusivamente para TechCorp, usando su laptop y horario libre. ¿Cómo se clasifica?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> 1099 Contractor (usa su propia laptop)</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">B</span> Posiblemente W-2 Employee (exclusividad + control)</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">C</span> Ninguno aplica</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> Depende solo del contrato firmado</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(0)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(2)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "🧮",
+    title: "Cálculo de Salario Bruto",
+    tag: "Cálculos",
+    desc: "Domina los cálculos de gross pay: hourly, salary, overtime y comisiones.",
+    content: `
+      <div class="lesson-block">
+        <h3>Gross Pay vs Net Pay</h3>
+        <p>El <strong>Gross Pay</strong> es el salario total antes de cualquier deducción. El <strong>Net Pay</strong> (take-home pay) es lo que el empleado recibe después de retenciones e impuestos.</p>
+        <div class="formula">
+Net Pay = Gross Pay − Impuestos retenidos − Deducciones voluntarias
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Empleado por Hora (Hourly)</h3>
+        <div class="formula">
+Gross Pay = Horas regulares × Hourly Rate<br>
+<span class="comment">+ Overtime: Horas extras × (Hourly Rate × 1.5)</span><br><br>
+Ejemplo: 40 hrs × $18/hr = $720<br>
+Overtime: 5 hrs × ($18 × 1.5) = 5 × $27 = $135<br>
+<strong>Gross Pay = $720 + $135 = $855</strong>
+        </div>
+        <div class="info-box tip"><span class="info-icon">💡</span>La Fair Labor Standards Act (FLSA) requiere pagar 1.5x el salario regular por horas sobre 40 en una semana de trabajo.</div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Empleado Asalariado (Salaried)</h3>
+        <div class="formula">
+Salario anual: $60,000/año<br>
+Bi-weekly: $60,000 ÷ 26 = <strong>$2,307.69 por período</strong><br>
+Semi-monthly: $60,000 ÷ 24 = <strong>$2,500 por período</strong><br>
+Weekly: $60,000 ÷ 52 = <strong>$1,153.85 por período</strong>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Ejemplo Completo de Gross Pay</h3>
+        <div class="calc-example">
+          <div class="calc-title">📊 Período de Pago — Juan García (Hourly)</div>
+          <div class="calc-row"><span class="label">Horas regulares (40 hrs × $20)</span><span class="value">$800.00</span></div>
+          <div class="calc-row"><span class="label">Overtime (6 hrs × $30)</span><span class="value">$180.00</span></div>
+          <div class="calc-row"><span class="label">Bonus trimestral</span><span class="value">$250.00</span></div>
+          <div class="calc-row total"><span class="label">GROSS PAY</span><span class="value">$1,230.00</span></div>
+        </div>
+      </div>
+
+      <div class="quiz-block" data-quiz="2">
+        <div class="quiz-q">❓ María gana $15/hr y trabajó 45 horas esta semana. ¿Cuál es su Gross Pay?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> $675.00</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">B</span> $712.50</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">C</span> $712.50 → 40×$15 + 5×$22.50 = $712.50</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> $750.00</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(1)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(3)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "🏛️",
+    title: "Impuestos Federales y Estatales",
+    tag: "Tax",
+    desc: "Federal income tax, FICA (Social Security & Medicare), FUTA y state taxes.",
+    content: `
+      <div class="lesson-block">
+        <h3>FICA Taxes (Federal Insurance Contributions Act)</h3>
+        <p>FICA financia Social Security y Medicare. Tanto el empleador como el empleado pagan su parte:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Impuesto</th><th>Empleado</th><th>Empleador</th><th>Total</th><th>Wage Base 2024</th></tr></thead>
+          <tbody>
+            <tr><td>Social Security</td><td>6.2%</td><td>6.2%</td><td>12.4%</td><td>$168,600</td></tr>
+            <tr><td>Medicare</td><td>1.45%</td><td>1.45%</td><td>2.9%</td><td>Sin límite</td></tr>
+            <tr><td>Additional Medicare</td><td>0.9%*</td><td>—</td><td>0.9%</td><td>+$200K individual</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:10px; font-size:0.8rem; color:var(--muted)">*Solo el empleado paga el Additional Medicare sobre ingresos >$200K.</p>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Federal Income Tax (FIT)</h3>
+        <p>El FIT es progresivo y se retiene según el W-4 del empleado. Tablas de retención 2024 (Filing Single):</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bracket</th><th>Ingreso gravable</th><th>Tasa</th></tr></thead>
+          <tbody>
+            <tr><td>10%</td><td>$0 — $11,600</td><td>10%</td></tr>
+            <tr><td>12%</td><td>$11,601 — $47,150</td><td>12%</td></tr>
+            <tr><td>22%</td><td>$47,151 — $100,525</td><td>22%</td></tr>
+            <tr><td>24%</td><td>$100,526 — $191,950</td><td>24%</td></tr>
+            <tr><td>32%</td><td>$191,951 — $243,725</td><td>32%</td></tr>
+            <tr><td>35%</td><td>$243,726 — $609,350</td><td>35%</td></tr>
+            <tr><td>37%</td><td>+$609,350</td><td>37%</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>FUTA & SUTA</h3>
+        <p><strong>FUTA</strong> (Federal Unemployment Tax Act): 6% sobre primeros $7,000 del salario anual. El empleador puede tomar un crédito de hasta 5.4% si paga SUTA, resultando en un neto de <strong>0.6%</strong>.</p>
+        <p style="margin-top:10px"><strong>SUTA</strong> (State Unemployment): Varía por estado y experiencia del empleador. Generalmente entre 0.1% — 8.5%.</p>
+        <div class="info-box warning"><span class="info-icon">⚠️</span>FUTA y SUTA son pagados 100% por el empleador. El empleado NO contribuye a estos impuestos.</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="3">
+        <div class="quiz-q">❓ ¿Qué porcentaje retiene el empleado para Social Security?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> 12.4%</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">B</span> 6.2%</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">C</span> 1.45%</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> 7.65%</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(2)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(4)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "➖",
+    title: "Deducciones",
+    tag: "Beneficios",
+    desc: "Pre-tax vs post-tax deductions, 401(k), health insurance, FSA/HSA y garnishments.",
+    content: `
+      <div class="lesson-block">
+        <h3>Pre-Tax vs Post-Tax Deductions</h3>
+        <p>Las deducciones pre-tax reducen el ingreso gravable del empleado, disminuyendo la carga fiscal. Las post-tax se aplican sobre el ingreso ya gravado.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tipo</th><th>Pre-Tax</th><th>Post-Tax</th></tr></thead>
+          <tbody>
+            <tr><td>401(k) Traditional</td><td>✅</td><td>—</td></tr>
+            <tr><td>Roth 401(k)</td><td>—</td><td>✅</td></tr>
+            <tr><td>Health Insurance (employer plan)</td><td>✅</td><td>—</td></tr>
+            <tr><td>FSA / HSA</td><td>✅</td><td>—</td></tr>
+            <tr><td>Dental / Vision</td><td>✅</td><td>—</td></tr>
+            <tr><td>Life Insurance (+$50K)</td><td>—</td><td>✅</td></tr>
+            <tr><td>Garnishments (court order)</td><td>—</td><td>✅</td></tr>
+            <tr><td>Union dues</td><td>—</td><td>✅</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Límites de Contribución 2024</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Plan</th><th>Límite Empleado</th><th>Catch-up (+50 años)</th></tr></thead>
+          <tbody>
+            <tr><td>401(k) / 403(b)</td><td>$23,000</td><td>+$7,500</td></tr>
+            <tr><td>IRA (Traditional/Roth)</td><td>$7,000</td><td>+$1,000</td></tr>
+            <tr><td>HSA (individual)</td><td>$4,150</td><td>+$1,000</td></tr>
+            <tr><td>FSA (medical)</td><td>$3,200</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Ejemplo de Deducciones</h3>
+        <div class="calc-example">
+          <div class="calc-title">📊 Desglose de Deducciones — Ana López (Bi-weekly)</div>
+          <div class="calc-row"><span class="label">Gross Pay</span><span class="value">$2,500.00</span></div>
+          <div class="calc-row deduct"><span class="label">401(k) pre-tax (6%)</span><span class="value">−$150.00</span></div>
+          <div class="calc-row deduct"><span class="label">Health Insurance (pre-tax)</span><span class="value">−$85.00</span></div>
+          <div class="calc-row deduct"><span class="label">FSA (pre-tax)</span><span class="value">−$50.00</span></div>
+          <div class="calc-row total"><span class="label">Taxable Gross</span><span class="value">$2,215.00</span></div>
+          <div class="calc-row deduct"><span class="label">Federal Income Tax</span><span class="value">−$221.00</span></div>
+          <div class="calc-row deduct"><span class="label">Social Security (6.2%)</span><span class="value">−$137.33</span></div>
+          <div class="calc-row deduct"><span class="label">Medicare (1.45%)</span><span class="value">−$32.12</span></div>
+          <div class="calc-row deduct"><span class="label">State Tax (TX = 0%)</span><span class="value">$0.00</span></div>
+          <div class="calc-row net"><span class="label">NET PAY (Take-Home)</span><span class="value">$1,824.55</span></div>
+        </div>
+      </div>
+
+      <div class="quiz-block" data-quiz="4">
+        <div class="quiz-q">❓ ¿Qué tipo de deducción reduce directamente el ingreso gravable federal?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> Post-tax deduction</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">B</span> Pre-tax deduction</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">C</span> Garnishment</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> Roth 401(k)</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(3)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(5)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "📄",
+    title: "Formularios W-2 y W-4",
+    tag: "IRS Forms",
+    desc: "Comprende los formularios más importantes: cuándo usarlos, cómo llenarlos y sus deadlines.",
+    content: `
+      <div class="lesson-block">
+        <h3>Formulario W-4 (Employee's Withholding Certificate)</h3>
+        <p>El W-4 lo completa el empleado al contratar y cuando cambian sus circunstancias. Le indica al empleador cuánto impuesto federal retener.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Sección</th><th>¿Qué informa?</th></tr></thead>
+          <tbody>
+            <tr><td>Step 1</td><td>Nombre, SSN, estado civil (Single/MFJ/HOH)</td></tr>
+            <tr><td>Step 2</td><td>Múltiples trabajos o cónyuge trabaja</td></tr>
+            <tr><td>Step 3</td><td>Créditos por dependientes</td></tr>
+            <tr><td>Step 4</td><td>Otros ingresos, deducciones adicionales</td></tr>
+            <tr><td>Step 5</td><td>Firma del empleado</td></tr>
+          </tbody>
+        </table></div>
+        <div class="info-box tip"><span class="info-icon">💡</span>El W-4 fue rediseñado en 2020. Ya no usa "allowances". Si el empleado no entrega W-4, retener como Single sin adjustments.</div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Formulario W-2 (Wage and Tax Statement)</h3>
+        <p>El W-2 lo genera el empleador al final del año. Resume todos los salarios e impuestos retenidos del año fiscal.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Box</th><th>Información</th></tr></thead>
+          <tbody>
+            <tr><td>Box 1</td><td>Wages, tips, other compensation (ingreso gravable federal)</td></tr>
+            <tr><td>Box 2</td><td>Federal income tax withheld</td></tr>
+            <tr><td>Box 3</td><td>Social Security wages</td></tr>
+            <tr><td>Box 4</td><td>Social Security tax withheld (6.2%)</td></tr>
+            <tr><td>Box 5</td><td>Medicare wages and tips</td></tr>
+            <tr><td>Box 6</td><td>Medicare tax withheld (1.45%)</td></tr>
+            <tr><td>Box 12</td><td>Codes: 401(k) (D), HSA (W), etc.</td></tr>
+            <tr><td>Box 16/17</td><td>State wages / State income tax</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Deadlines Críticos</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Formulario</th><th>Deadline</th><th>Destinatario</th></tr></thead>
+          <tbody>
+            <tr><td>W-2 → Empleados</td><td>31 de enero</td><td>Empleados</td></tr>
+            <tr><td>W-2 → SSA</td><td>31 de enero</td><td>Social Security Admin</td></tr>
+            <tr><td>Form 941</td><td>Último día mes siguiente al trimestre</td><td>IRS</td></tr>
+            <tr><td>Form 940 (FUTA)</td><td>31 de enero</td><td>IRS</td></tr>
+            <tr><td>1099-NEC</td><td>31 de enero</td><td>Contratistas + IRS</td></tr>
+          </tbody>
+        </table></div>
+        <div class="info-box danger"><span class="info-icon">🚨</span>Enviar W-2 tarde puede resultar en penalidades de $60–$630 por formulario dependiendo del retraso. ¡Las fechas son críticas!</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="5">
+        <div class="quiz-q">❓ ¿Qué muestra el Box 2 del W-2?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> Social Security wages</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">B</span> Total gross wages del año</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">C</span> Federal income tax withheld</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> Medicare tax withheld</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(4)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(6)">Siguiente módulo →</button>
+      </div>
+    `
+  },
+  {
+    icon: "💻",
+    title: "Software de Payroll",
+    tag: "Herramientas",
+    desc: "Guía de las principales plataformas: Gusto, ADP, Paychex, QuickBooks y más.",
+    content: `
+      <div class="lesson-block">
+        <h3>Panorama del Software de Payroll</h3>
+        <p>El software de payroll automatiza cálculos, cumplimiento fiscal y reportes. La elección depende del tamaño de la empresa, presupuesto y necesidades de integración.</p>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Comparativa de Plataformas 2024</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Software</th><th>Mejor para</th><th>Precio aprox/mes</th><th>Highlight</th></tr></thead>
+          <tbody>
+            <tr><td>🌟 Gusto</td><td>SMB (1-100 empleados)</td><td>$40 + $6/persona</td><td>UX excelente, onboarding automatizado</td></tr>
+            <tr><td>ADP Run</td><td>SMB — Mediana</td><td>$79 + $4/persona</td><td>Brand establecido, soporte 24/7</td></tr>
+            <tr><td>Paychex Flex</td><td>Mediana — Grande</td><td>Custom pricing</td><td>Compliance robusto, HR integrado</td></tr>
+            <tr><td>QuickBooks Payroll</td><td>Usuarios de QB</td><td>$45 + $5/persona</td><td>Integración perfecta con contabilidad QB</td></tr>
+            <tr><td>Rippling</td><td>Tech companies</td><td>$8/persona</td><td>HR + IT + Payroll en una plataforma</td></tr>
+            <tr><td>OnPay</td><td>Budget-conscious</td><td>$40 + $6/persona</td><td>Precio fijo, buen soporte</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Funciones Clave a Buscar</h3>
+        <div class="tag-row">
+          <span class="tag">Tax filing automático</span>
+          <span class="tag">Direct deposit</span>
+          <span class="tag">W-2/1099 generation</span>
+          <span class="tag">Time tracking integration</span>
+          <span class="tag">Benefits administration</span>
+          <span class="tag">Multi-state payroll</span>
+          <span class="tag">Employee self-service portal</span>
+          <span class="tag">Reporting & analytics</span>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Flujo Típico en Gusto</h3>
+        <div class="formula">
+1. Configurar empresa (EIN, dirección, frecuencia de pago)<br>
+2. Agregar empleados (SSN, W-4, cuenta bancaria)<br>
+3. Conectar beneficios (health plan, 401k)<br>
+4. Run payroll → Gusto calcula automáticamente<br>
+5. Aprobar y procesar → Direct deposit en 2 días<br>
+6. Gusto presenta Form 941, FUTA, W-2 por ti
+        </div>
+        <div class="info-box tip"><span class="info-icon">💡</span>La mayoría de software de payroll incluye "tax guarantee" — si hay errores en cálculos fiscales por fallo del software, ellos pagan las penalidades.</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="6">
+        <div class="quiz-q">❓ ¿Qué plataforma es mejor conocida por integración total HR + IT + Payroll?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> Gusto</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">B</span> QuickBooks Payroll</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">C</span> Rippling</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> OnPay</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(5)">← Anterior</button>
+        <button class="btn btn-primary" onclick="openModule(7)">Módulo final →</button>
+      </div>
+    `
+  },
+  {
+    icon: "🎯",
+    title: "Práctica con Ejemplos Reales",
+    tag: "Práctica",
+    desc: "Ejercicios end-to-end con casos reales: procesa un payroll completo desde cero.",
+    content: `
+      <div class="lesson-block">
+        <h3>Caso Práctico 1 — Empleado Hourly en Texas</h3>
+        <p><strong>Datos:</strong> Carlos Ramos, Houston TX. Hourly: $22/hr. Trabajó 44 hrs esta semana. Estado civil: Single. W-4 sin adjustments. Contribuye 5% a 401(k) pre-tax. Health insurance: $95/semana pre-tax. Texas no tiene state income tax.</p>
+        <div class="calc-example">
+          <div class="calc-title">📊 Payroll Completo — Carlos Ramos</div>
+          <div class="calc-row"><span class="label">Regular (40 hrs × $22)</span><span class="value">$880.00</span></div>
+          <div class="calc-row"><span class="label">Overtime (4 hrs × $33)</span><span class="value">$132.00</span></div>
+          <div class="calc-row total"><span class="label">GROSS PAY</span><span class="value">$1,012.00</span></div>
+          <div class="calc-row deduct"><span class="label">401(k) 5% pre-tax</span><span class="value">−$50.60</span></div>
+          <div class="calc-row deduct"><span class="label">Health Insurance pre-tax</span><span class="value">−$95.00</span></div>
+          <div class="calc-row total"><span class="label">Taxable Gross (FIT)</span><span class="value">$866.40</span></div>
+          <div class="calc-row deduct"><span class="label">Federal Income Tax (~12%)</span><span class="value">−$87.00</span></div>
+          <div class="calc-row deduct"><span class="label">Social Security 6.2%</span><span class="value">−$62.74</span></div>
+          <div class="calc-row deduct"><span class="label">Medicare 1.45%</span><span class="value">−$14.67</span></div>
+          <div class="calc-row deduct"><span class="label">Texas State Tax</span><span class="value">$0.00</span></div>
+          <div class="calc-row net"><span class="label">NET PAY</span><span class="value">$701.99</span></div>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Caso Práctico 2 — Salaried en California</h3>
+        <p><strong>Datos:</strong> Sophie Chen, Los Angeles CA. Salario: $85,000/año. Bi-weekly. Single. 401(k): 8% pre-tax. Health: $120 pre-tax bi-weekly. California tiene state income tax (~9.3% para este nivel).</p>
+        <div class="calc-example">
+          <div class="calc-title">📊 Payroll — Sophie Chen (Bi-weekly)</div>
+          <div class="calc-row"><span class="label">Gross Pay ($85K ÷ 26)</span><span class="value">$3,269.23</span></div>
+          <div class="calc-row deduct"><span class="label">401(k) 8% pre-tax</span><span class="value">−$261.54</span></div>
+          <div class="calc-row deduct"><span class="label">Health Insurance</span><span class="value">−$120.00</span></div>
+          <div class="calc-row total"><span class="label">Taxable Gross</span><span class="value">$2,887.69</span></div>
+          <div class="calc-row deduct"><span class="label">Federal Income Tax (~22%)</span><span class="value">−$395.00</span></div>
+          <div class="calc-row deduct"><span class="label">Social Security 6.2%</span><span class="value">−$178.84</span></div>
+          <div class="calc-row deduct"><span class="label">Medicare 1.45%</span><span class="value">−$41.87</span></div>
+          <div class="calc-row deduct"><span class="label">CA State Income Tax (~9%)</span><span class="value">−$260.00</span></div>
+          <div class="calc-row deduct"><span class="label">CA SDI (1.1%)</span><span class="value">−$31.77</span></div>
+          <div class="calc-row net"><span class="label">NET PAY</span><span class="value">$1,980.21</span></div>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Checklist Final del Payroll Admin</h3>
+        <div class="formula">
+✅ Verificar horas / salarios del período<br>
+✅ Confirmar cambios de W-4 o beneficios<br>
+✅ Calcular gross pay (incluyendo overtime, bonuses)<br>
+✅ Aplicar deducciones pre-tax<br>
+✅ Calcular FICA, FIT, state taxes<br>
+✅ Calcular deducciones post-tax (si aplica)<br>
+✅ Verificar net pay por empleado<br>
+✅ Procesar direct deposits (2 días hábiles antes)<br>
+✅ Depositar impuestos al IRS (según schedule)<br>
+✅ Archivar registros (mínimo 4 años según IRS)
+        </div>
+        <div class="info-box tip"><span class="info-icon">🎓</span>¡Felicitaciones! Has completado el curso de Payroll en USA. Practica con software como Gusto (tienen trial gratuito) para consolidar estos conocimientos.</div>
+      </div>
+
+      <div class="quiz-block" data-quiz="7">
+        <div class="quiz-q">❓ ¿Cuántos años mínimo se deben conservar los registros de payroll según el IRS?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">A</span> 1 año</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">B</span> 2 años</div>
+          <div class="quiz-opt" data-correct="true"><span class="opt-letter">C</span> 4 años</div>
+          <div class="quiz-opt" data-correct="false"><span class="opt-letter">D</span> 7 años</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-ghost" onclick="openModule(6)">← Anterior</button>
+        <button class="btn btn-primary" onclick="completeCourse()">🎓 Completar Curso</button>
+      </div>
+    `
+  }
+];
+
+let visited = new Set();
+let currentModule = null;
+
+function init() {
+  const grid = document.getElementById('modulesGrid');
+  const dots = document.getElementById('dots');
+
+  modules.forEach((m, i) => {
+    // Card
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.id = `card-${i}`;
+    card.innerHTML = `
+      <div class="module-num">MÓDULO ${String(i+1).padStart(2,'0')}</div>
+      <span class="module-icon">${m.icon}</span>
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+      <span class="module-tag">${m.tag}</span>
+    `;
+    card.onclick = () => openModule(i);
+    grid.appendChild(card);
+
+    // Dot
+    const dot = document.createElement('div');
+    dot.className = 'pdot';
+    dot.id = `dot-${i}`;
+    dot.textContent = i + 1;
+    dot.onclick = () => openModule(i);
+    dots.appendChild(dot);
+  });
+}
+
+function openModule(i) {
+  if (i < 0 || i >= modules.length) return;
+  const m = modules[i];
+  currentModule = i;
+
+  // Update cards
+  document.querySelectorAll('.module-card').forEach((c, idx) => {
+    c.classList.toggle('active', idx === i);
+  });
+
+  // Update panel
+  document.getElementById('panelIcon').textContent = m.icon;
+  document.getElementById('panelNum').textContent = `MÓDULO ${String(i+1).padStart(2,'0')} · ${m.tag}`;
+  document.getElementById('panelTitle').textContent = m.title;
+  document.getElementById('panelBody').innerHTML = m.content;
+  document.getElementById('contentPanel').classList.add('visible');
+
+  // Attach quiz handlers
+  document.querySelectorAll('.quiz-block').forEach(block => {
+    block.querySelectorAll('.quiz-opt').forEach(opt => {
+      opt.addEventListener('click', handleQuiz);
+    });
+  });
+
+  // Track visit
+  visited.add(i);
+  updateProgress();
+
+  // Update dots
+  document.querySelectorAll('.pdot').forEach((d, idx) => {
+    d.classList.remove('active', 'visited');
+    if (idx === i) d.classList.add('active');
+    else if (visited.has(idx)) d.classList.add('visited');
+  });
+
+  // Scroll to panel
+  setTimeout(() => {
+    document.getElementById('contentPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function handleQuiz(e) {
+  const opt = e.currentTarget;
+  const block = opt.closest('.quiz-block');
+  if (block.dataset.answered) return;
+  block.dataset.answered = 'true';
+
+  const isCorrect = opt.dataset.correct === 'true';
+  opt.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (!isCorrect) {
+    block.querySelectorAll('.quiz-opt').forEach(o => {
+      if (o.dataset.correct === 'true') o.classList.add('correct');
+    });
+  }
+
+  const fb = block.querySelector('.quiz-feedback');
+  fb.textContent = isCorrect ? '✅ ¡Correcto! Excelente comprensión del tema.' : '❌ No es correcto. Revisa la respuesta marcada en verde.';
+  fb.className = `quiz-feedback show ${isCorrect ? 'ok' : 'fail'}`;
+}
+
+function updateProgress() {
+  const pct = Math.round((visited.size / modules.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('pctLabel').textContent = pct + '%';
+}
+
+function completeCourse() {
+  modules.forEach((_, i) => visited.add(i));
+  updateProgress();
+  document.querySelectorAll('.pdot').forEach(d => d.classList.add('visited'));
+  document.getElementById('contentPanel').innerHTML = `
+    <div style="padding:60px 32px; text-align:center;">
+      <div style="font-size:4rem; margin-bottom:20px;">🎓</div>
+      <h2 style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; margin-bottom:12px;">¡Curso Completado!</h2>
+      <p style="color:var(--muted); font-size:1rem; line-height:1.7; max-width:480px; margin:0 auto 28px;">
+        Has dominado los fundamentos del Payroll en USA. Ahora tienes las bases para trabajar con nóminas reales, calcular retenciones y usar software profesional.
+      </p>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <div style="background:rgba(0,229,180,0.08); border:1px solid rgba(0,229,180,0.2); border-radius:12px; padding:16px 24px; text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent)">8/8</div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-top:4px; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.1em">Módulos</div>
+        </div>
+        <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2); border-radius:12px; padding:16px 24px; text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--accent2)">100%</div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-top:4px; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.1em">Completado</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:28px;" onclick="openModule(0)">Repasar desde el inicio →</button>
+    </div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>

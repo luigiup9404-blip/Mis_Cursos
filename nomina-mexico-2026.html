@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nómina México 2026 — Curso Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface2: #f4f3ee;
+  --border: #e5e3da;
+  --border2: #d4d1c8;
+  --accent: #c0392b;
+  --accent2: #006847;
+  --accent3: #f0a500;
+  --accent4: #2563eb;
+  --text: #1a1a18;
+  --text2: #4a4a44;
+  --muted: #8a8a82;
+  --green: #006847;
+  --red: #c0392b;
+  --yellow: #f0a500;
+  --blue: #2563eb;
+  --tag-bg: #f0ede4;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ======= DIAGONAL HEADER ======= */
+.site-header {
+  background: var(--text);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+}
+
+.header-left {
+  padding: 56px 48px 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.header-right {
+  background: var(--accent);
+  clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 40px 40px 80px;
+  position: relative;
+}
+
+.header-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+}
+
+.flag-stripe {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+
+.stripe {
+  height: 4px;
+  border-radius: 2px;
+}
+.stripe.g { width: 28px; background: #006847; }
+.stripe.w { width: 28px; background: #fff; }
+.stripe.r { width: 28px; background: #c0392b; }
+
+.header-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.site-header h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.header-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.header-stats {
+  display: flex;
+  gap: 28px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hstat {
+  text-align: left;
+}
+
+.hstat-n {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent3);
+  line-height: 1;
+}
+
+.hstat-l {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 3px;
+}
+
+.header-right-content {
+  position: relative;
+  z-index: 2;
+  color: rgba(255,255,255,0.9);
+}
+
+.key-data-grid {
+  display: grid;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.kd-item {
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.kd-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 4px;
+}
+
+.kd-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.kd-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ======= LAYOUT ======= */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 420px);
+}
+
+/* ======= SIDEBAR ======= */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+.sidebar-section {
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.sidebar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  padding: 12px 8px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+.nav-item.visited:not(.active) {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.nav-icon { font-size: 1rem; flex-shrink: 0; }
+
+.nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-num { color: rgba(255,255,255,0.5); }
+
+/* Progress in sidebar */
+.sidebar-progress {
+  margin: 0 16px 16px;
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+
+.sp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sp-title { font-size: 0.75rem; font-weight: 600; }
+.sp-pct { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); }
+
+.sp-bar {
+  background: var(--border);
+  border-radius: 100px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.sp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  border-radius: 100px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* ======= MAIN CONTENT ======= */
+.main {
+  background: var(--bg);
+  padding: 36px 40px 80px;
+  max-width: 860px;
+}
+
+/* Welcome screen */
+.welcome-screen {
+  display: block;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.welcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.welcome-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+
+.wc-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.wc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.wc-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.wc-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+/* Module content */
+.module-content { display: none; }
+.module-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* Module header */
+.mod-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--text);
+}
+
+.mod-icon-box {
+  width: 52px; height: 52px;
+  background: var(--text);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.mod-meta { flex: 1; }
+
+.mod-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.mod-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.mod-lft-ref {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 6px;
+}
+
+/* Section headers */
+.sec-h {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec-h::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+p { color: var(--text2); line-height: 1.75; margin-bottom: 12px; }
+p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+thead tr { background: var(--text); }
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.8);
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 500;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface2); }
+td.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+td.right { text-align: right; }
+td.green { color: var(--green); font-weight: 600; }
+td.red { color: var(--red); font-weight: 600; }
+td.bold { font-weight: 700; color: var(--text); }
+
+/* Formula blocks */
+.formula {
+  background: var(--text);
+  color: #e8e6df;
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.formula .cm { color: #6b6b60; }
+.formula .hl { color: var(--accent3); }
+.formula .gr { color: #4ade80; }
+.formula .rd { color: #f87171; }
+
+/* Calc example */
+.calc-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.calc-head {
+  background: var(--surface2);
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calc-body { padding: 4px 0; }
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: 0.85rem;
+}
+
+.calc-row:last-child { border-bottom: none; }
+.calc-row .lbl { color: var(--text2); }
+.calc-row .val { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--text); }
+.calc-row.deduct .val { color: var(--red); }
+.calc-row.add .val { color: var(--green); }
+.calc-row.subtotal { background: var(--surface2); }
+.calc-row.subtotal .lbl { font-weight: 600; color: var(--text); }
+.calc-row.subtotal .val { color: var(--blue); }
+.calc-row.total { background: var(--text); }
+.calc-row.total .lbl { color: rgba(255,255,255,0.8); font-weight: 700; font-size: 0.9rem; }
+.calc-row.total .val { color: var(--accent3); font-size: 1rem; }
+.calc-row.net { background: var(--accent2); }
+.calc-row.net .lbl { color: rgba(255,255,255,0.9); font-weight: 700; }
+.calc-row.net .val { color: #fff; font-size: 1rem; }
+
+/* Info boxes */
+.box {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.box-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.box.tip { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.box.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.box.danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.box.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.box.lft { background: #fafaf7; border: 1px solid var(--border2); color: var(--text2); border-left: 3px solid var(--accent); }
+
+/* Tags */
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--text2);
+  font-weight: 500;
+}
+.tag.green { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+.tag.red { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.tag.yellow { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.tag.blue { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+/* Quiz */
+.quiz {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 24px 0;
+}
+.quiz-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.quiz-q { font-weight: 700; font-size: 0.95rem; margin-bottom: 16px; color: var(--text); }
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text2);
+}
+.quiz-opt:hover { border-color: var(--text); color: var(--text); background: var(--bg); }
+.quiz-opt.correct { border-color: var(--green); background: #f0fdf4; color: #166534; }
+.quiz-opt.wrong { border-color: var(--red); background: #fef2f2; color: #991b1b; }
+.quiz-letter {
+  width: 22px; height: 22px;
+  background: var(--border);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.quiz-fb {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  display: none;
+}
+.quiz-fb.show { display: block; }
+.quiz-fb.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.quiz-fb.fail { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+/* Nav buttons */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.83rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border2);
+  color: var(--text2);
+}
+.btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+.btn-primary {
+  background: var(--text);
+  color: #fff;
+}
+.btn-primary:hover { background: #333; transform: translateY(-1px); }
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover { background: #a93226; }
+
+/* UMA highlight */
+.uma-box {
+  background: linear-gradient(135deg, #1a1a18 0%, #2d2d28 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.uma-item {
+  text-align: center;
+}
+.uma-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.uma-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 2px;
+}
+.uma-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ISR Calculator widget */
+.calc-widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+}
+.cw-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cw-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.cw-label { font-size: 0.82rem; color: var(--text2); min-width: 180px; }
+.cw-input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border2);
+  border-radius: 8px;
+  width: 160px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+.cw-input:focus { outline: none; border-color: var(--text); }
+.cw-result {
+  background: var(--text);
+  color: #fff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  display: none;
+}
+.cw-result.show { display: block; }
+.cw-result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.83rem;
+}
+.cw-result-row:last-child { border-bottom: none; }
+.cw-result-row .rl { color: rgba(255,255,255,0.6); }
+.cw-result-row .rv { font-family: 'JetBrains Mono', monospace; color: #fff; font-weight: 600; }
+.cw-result-row.hi .rv { color: var(--accent3); font-size: 1rem; }
+.cw-result-row.net-row .rv { color: #4ade80; font-size: 1rem; }
+
+@media (max-width: 768px) {
+  .header-inner { grid-template-columns: 1fr; }
+  .header-right { clip-path: none; padding: 30px 24px; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; }
+  .main { padding: 24px 20px 60px; }
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .welcome-grid { grid-template-columns: 1fr; }
+  .header-left { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="flag-stripe">
+        <div class="stripe g"></div>
+        <div class="stripe w"></div>
+        <div class="stripe r"></div>
+      </div>
+      <div class="header-badge">🇲🇽 ACTUALIZADO 2026 · LFT · ISR · IMSS · INFONAVIT</div>
+      <h1>Nómina <em>México</em><br>Curso Completo</h1>
+      <p class="header-desc">Domina el procesamiento de nómina: LFT, ISR, IMSS, INFONAVIT, PTU, finiquitos, sistemas IDSE/SUA/SIPARE, portales y cálculos reales 2026.</p>
+      <div class="header-stats">
+        <div class="hstat"><div class="hstat-n">14</div><div class="hstat-l">Módulos</div></div>
+        <div class="hstat"><div class="hstat-n">UMA $117.31</div><div class="hstat-l">2026</div></div>
+        <div class="hstat"><div class="hstat-n">ISR 2026</div><div class="hstat-l">Tablas vigentes</div></div>
+        <div class="hstat"><div class="hstat-n">IMSS</div><div class="hstat-l">Cuotas 2026</div></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-right-content">
+        <div class="key-data-grid">
+          <div class="kd-item">
+            <div class="kd-label">UMA Diaria 2026</div>
+            <div class="kd-value">$117.31 MXN</div>
+            <div class="kd-sub">Mensual: $3,566.22 · Anual: $42,818.15</div>
+          </div>
+          <div class="kd-item">
+            <div class="kd-label">Salario Mínimo 2026</div>
+            <div class="kd-value">$315.04 MXN/día</div>
+            <div class="kd-sub">ZLE (Frontera Norte): $472.56/día</div>
+          </div>
+          <div class="kd-item">
+            <div class="kd-label">ISR — Tasa máxima</div>
+            <div class="kd-value">35%</div>
+            <div class="kd-sub">Artículo 96 LISR · 8 tramos</div>
+          </div>
+          <div class="kd-item">
+            <div class="kd-label">IMSS — Cuota obrero total aprox.</div>
+            <div class="kd-value">~3.17%</div>
+            <div class="kd-sub">Patrón: ~26-35% del SBC</div>
+          </div>
+          <div class="kd-item">
+            <div class="kd-label">INFONAVIT — Aportación patronal</div>
+            <div class="kd-value">5% del SBC</div>
+            <div class="kd-sub">Límite: 25 UMAs por día</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div style="padding: 16px 16px 0;">
+      <div class="sidebar-progress">
+        <div class="sp-header">
+          <span class="sp-title">Progreso</span>
+          <span class="sp-pct" id="spPct">0%</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="spFill"></div></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">// Temario</div>
+
+      <div class="nav-item" id="nav-home" onclick="showHome()">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+      </div>
+
+      <div id="navList"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- WELCOME -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div style="margin-bottom:28px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px;">// Bienvenido al curso</div>
+        <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;">Selecciona un módulo para comenzar</h2>
+        <p>Este curso cubre todo el ciclo de nómina en México con tablas actualizadas 2026, ejemplos prácticos y calculadoras interactivas.</p>
+      </div>
+      <div class="welcome-grid" id="welcomeGrid"></div>
+    </div>
+
+    <!-- MODULE CONTENTS -->
+    <div id="moduleArea"></div>
+
+  </main>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const UMA_DIARIA = 117.31;
+const UMA_MENSUAL = 3566.22;
+const UMA_ANUAL = 42818.15;
+const SM_DIARIO = 315.04;
+
+const modules = [
+  // --- M0 ---
+  {
+    icon:"⚖️", title:"Fundamentos de la LFT",
+    tag:"Marco Legal", ref:"Art. 2, 20, 24, 84 LFT",
+    desc:"Principios de la Ley Federal del Trabajo aplicados a nómina.",
+    html: `
+<div class="sec-h">¿Qué regula la LFT en materia de nómina?</div>
+<p>La <strong>Ley Federal del Trabajo (LFT)</strong> es el ordenamiento jurídico que regula las relaciones entre trabajadores y patrones en México. Para efectos de nómina, los artículos más relevantes son:</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Artículo</th><th>Contenido relevante para nómina</th></tr></thead>
+<tbody>
+<tr><td class="mono">Art. 20</td><td>Define la relación de trabajo y el contrato individual</td></tr>
+<tr><td class="mono">Art. 24</td><td>El contrato debe contener: puesto, salario, jornada y fecha de pago</td></tr>
+<tr><td class="mono">Art. 82–84</td><td>Define "salario" e integración del salario</td></tr>
+<tr><td class="mono">Art. 86</td><td>Igualdad de salario por igual trabajo</td></tr>
+<tr><td class="mono">Art. 87</td><td>Aguinaldo: mínimo 15 días de salario, antes del 20 de diciembre</td></tr>
+<tr><td class="mono">Art. 76–80</td><td>Vacaciones y Prima Vacacional mínima del 25%</td></tr>
+<tr><td class="mono">Art. 90–97</td><td>Salario Mínimo — no puede ser embargado (salvo pensión alimenticia)</td></tr>
+<tr><td class="mono">Art. 109–116</td><td>Días de descanso obligatorio y pago de días festivos</td></tr>
+<tr><td class="mono">Art. 123 CPEUM</td><td>Base constitucional: jornada máxima, horas extra, participación en utilidades</td></tr>
+<tr><td class="mono">Art. 162</td><td>Prima de antigüedad</td></tr>
+<tr><td class="mono">Art. 170</td><td>Derechos de trabajadoras en período de maternidad</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Integración del Salario (Art. 84 LFT)</div>
+<p>El salario no solo es la cuota diaria. El salario integrado incluye:</p>
+
+<div class="formula">
+<span class="hl">SALARIO INTEGRADO</span> = Cuota diaria<br>
+  + Partes proporcionales de:<br>
+  <span class="gr">  · Gratificaciones (aguinaldo)</span><br>
+  <span class="gr">  · Percepciones extraordinarias</span><br>
+  <span class="gr">  · Primas vacacionales</span><br>
+  <span class="gr">  · Comisiones</span><br>
+  <span class="gr">  · Prima dominical</span><br>
+  <span class="gr">  · Demás prestaciones que se entreguen al trabajador</span><br><br>
+<span class="cm">EXCLUIDOS (Art. 84 LFT): herramientas de trabajo, ahorro, PTU, habitación,</span><br>
+<span class="cm">alimentación, prima de antigüedad, gastos de representación.</span>
+</div>
+
+<div class="box lft">
+  <span class="box-icon">📜</span>
+  <div><strong>Art. 82 LFT:</strong> "Salario es la retribución que debe pagar el patrón al trabajador por su trabajo." Incluye todo lo que recibe el trabajador a cambio de su servicio, independientemente del nombre que se le dé.</div>
+</div>
+
+<div class="sec-h">Periodos de Pago</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo de trabajador</th><th>Período máximo de pago (Art. 88 LFT)</th></tr></thead>
+<tbody>
+<tr><td>Obreros y trabajadores</td><td class="bold">Semanal</td></tr>
+<tr><td>Empleados (personal de confianza y administrativos)</td><td class="bold">Quincenal</td></tr>
+<tr><td>Directores, gerentes y demás personal de confianza</td><td>No hay límite, pero quincenal es lo más común</td></tr>
+</tbody>
+</table></div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>El pago debe realizarse en el lugar de trabajo, en día laborable y hora de trabajo. El pago en efectivo puede realizarse, pero es recomendable el depósito bancario para efectos de control y comprobación ante el IMSS.</div>
+
+<div class="sec-h">Jornadas y Horas Extra</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Jornada</th><th>Horas máximas</th><th>Horas extra</th><th>Pago extra</th></tr></thead>
+<tbody>
+<tr><td>Diurna</td><td>8 hrs / día · 48 hrs/semana</td><td>Hasta 9 hrs/semana</td><td class="bold">+100% del salario</td></tr>
+<tr><td>Nocturna</td><td>7 hrs / día</td><td>Hasta 9 hrs/semana</td><td class="bold">+100%</td></tr>
+<tr><td>Mixta</td><td>7.5 hrs / día</td><td>Hasta 9 hrs/semana</td><td class="bold">+100%</td></tr>
+<tr><td>Extra adicionales (>9 hrs/sem)</td><td>—</td><td>Sobre el límite</td><td class="red bold">+200% del salario</td></tr>
+</tbody>
+</table></div>
+
+<div class="box danger"><span class="box-icon">🚨</span><div><strong>Art. 68 LFT:</strong> El límite legal de horas extraordinarias es <strong>3 horas diarias, 3 días a la semana (máx. 9 hrs/semana)</strong>. Las horas que excedan este límite se pagan al 200% y el patrón incurre en falta administrativa.</div></div>
+
+<div class="quiz" data-q="0">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuál es la integración del Salario Diario Integrado según el Art. 84 LFT?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> Solo la cuota diaria acordada</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> Cuota diaria + partes proporcionales de gratificaciones, primas, comisiones y otras prestaciones</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Cuota diaria + PTU + herramientas de trabajo</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Salario base + IMSS + INFONAVIT</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <div></div>
+  <button class="btn btn-primary" onclick="goTo(1)">Siguiente: ISR →</button>
+</div>
+`
+  },
+
+  // --- M1 ---
+  {
+    icon:"📊", title:"ISR — Impuesto Sobre la Renta",
+    tag:"Impuestos", ref:"Art. 94–98 LISR · Anexo 8 RMF 2026",
+    desc:"Tablas ISR 2026, cálculo mensual, subsidio al empleo, ajuste anual.",
+    html: `
+<div class="sec-h">¿Qué es el ISR de Nómina?</div>
+<p>El ISR de sueldos y salarios es una retención que el patrón realiza obligatoriamente al trabajador conforme al <strong>Artículo 94 de la LISR</strong>. El patrón actúa como <em>retenedor</em> y debe enterar (pagar) el impuesto al SAT a más tardar el día 17 del mes siguiente.</p>
+
+<div class="sec-h">Tabla ISR Mensual 2026 (Art. 96 LISR)</div>
+<div class="box info"><span class="box-icon">ℹ️</span>Estas tablas son las vigentes para 2026 conforme al Anexo 8 de la RMF. Se aplica sobre el ingreso gravable mensual del trabajador.</div>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>#</th><th>Límite Inferior</th><th>Límite Superior</th><th>Cuota Fija</th><th>% Sobre Excedente</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="mono">$0.01</td><td class="mono">$746.04</td><td class="mono">$0.00</td><td class="mono bold">1.92%</td></tr>
+<tr><td>2</td><td class="mono">$746.05</td><td class="mono">$6,332.05</td><td class="mono">$14.32</td><td class="mono bold">6.40%</td></tr>
+<tr><td>3</td><td class="mono">$6,332.06</td><td class="mono">$11,128.01</td><td class="mono">$371.83</td><td class="mono bold">10.88%</td></tr>
+<tr><td>4</td><td class="mono">$11,128.02</td><td class="mono">$12,935.82</td><td class="mono">$893.63</td><td class="mono bold">16.00%</td></tr>
+<tr><td>5</td><td class="mono">$12,935.83</td><td class="mono">$15,487.71</td><td class="mono">$1,182.88</td><td class="mono bold">17.92%</td></tr>
+<tr><td>6</td><td class="mono">$15,487.72</td><td class="mono">$31,236.49</td><td class="mono">$1,640.18</td><td class="mono bold">21.36%</td></tr>
+<tr><td>7</td><td class="mono">$31,236.50</td><td class="mono">$49,233.00</td><td class="mono">$5,004.12</td><td class="mono bold">23.52%</td></tr>
+<tr><td>8</td><td class="mono">$49,233.01</td><td class="mono">$93,993.90</td><td class="mono">$9,236.89</td><td class="mono bold">30.00%</td></tr>
+<tr><td>9</td><td class="mono">$93,993.91</td><td class="mono">$125,325.20</td><td class="mono">$22,665.17</td><td class="mono bold">32.00%</td></tr>
+<tr><td>10</td><td class="mono">$125,325.21</td><td class="mono">$375,975.61</td><td class="mono">$32,691.18</td><td class="mono bold">34.00%</td></tr>
+<tr><td>11</td><td class="mono">$375,975.62</td><td class="mono">En adelante</td><td class="mono">$117,912.32</td><td class="mono bold red">35.00%</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Tabla de Subsidio al Empleo Mensual 2026</div>
+<p>El subsidio al empleo es un crédito que disminuye el ISR causado o que, si es mayor, se entrega en efectivo al trabajador. Se aplica solo cuando el ingreso mensual es menor a <strong>$7,382.33</strong>.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Ingreso mensual (hasta)</th><th>Subsidio al empleo</th></tr></thead>
+<tbody>
+<tr><td class="mono">$1,768.96</td><td class="mono green">$407.02</td></tr>
+<tr><td class="mono">$2,653.38</td><td class="mono green">$406.83</td></tr>
+<tr><td class="mono">$3,472.84</td><td class="mono green">$406.62</td></tr>
+<tr><td class="mono">$3,537.87</td><td class="mono green">$392.77</td></tr>
+<tr><td class="mono">$4,446.15</td><td class="mono green">$382.46</td></tr>
+<tr><td class="mono">$4,717.18</td><td class="mono green">$354.23</td></tr>
+<tr><td class="mono">$5,335.42</td><td class="mono green">$324.87</td></tr>
+<tr><td class="mono">$6,224.67</td><td class="mono green">$294.63</td></tr>
+<tr><td class="mono">$7,113.90</td><td class="mono green">$253.54</td></tr>
+<tr><td class="mono">$7,382.33</td><td class="mono green">$217.61</td></tr>
+<tr><td class="mono">En adelante</td><td class="mono red">$0.00</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Fórmula de Cálculo ISR</div>
+<div class="formula">
+<span class="hl">PASO 1:</span> Ingreso gravable mensual = Ingreso total − Ingresos exentos<br><br>
+<span class="hl">PASO 2:</span> Identificar en tabla ISR el renglón correspondiente<br>
+  ISR = Cuota fija + ((Ingreso gravable − Límite inferior) × % excedente)<br><br>
+<span class="hl">PASO 3:</span> Aplicar Subsidio al Empleo<br>
+  ISR a retener = ISR calculado − Subsidio al empleo<br><br>
+<span class="cm">Si ISR calculado &lt; Subsidio → el patrón ENTREGA la diferencia al trabajador (subsidio &gt; ISR)</span><br>
+<span class="cm">Si el resultado es negativo, se retiene $0 y se paga el subsidio.</span>
+</div>
+
+<div class="sec-h">🧮 Calculadora ISR Mensual 2026</div>
+<div class="calc-widget">
+  <div class="cw-title">💡 Calcula el ISR de un trabajador</div>
+  <div class="cw-row">
+    <label class="cw-label">Salario mensual gravable ($)</label>
+    <input class="cw-input" type="number" id="isrInput" placeholder="Ej: 15000" oninput="calcISR()">
+  </div>
+  <div class="cw-result" id="isrResult">
+    <div class="cw-result-row"><span class="rl">Salario gravable</span><span class="rv" id="r-base"></span></div>
+    <div class="cw-result-row"><span class="rl">Límite inferior (tabla)</span><span class="rv" id="r-li"></span></div>
+    <div class="cw-result-row"><span class="rl">Excedente</span><span class="rv" id="r-exc"></span></div>
+    <div class="cw-result-row"><span class="rl">% sobre excedente</span><span class="rv" id="r-pct"></span></div>
+    <div class="cw-result-row"><span class="rl">Impuesto marginal</span><span class="rv" id="r-marg"></span></div>
+    <div class="cw-result-row"><span class="rl">+ Cuota fija</span><span class="rv" id="r-cf"></span></div>
+    <div class="cw-result-row hi"><span class="rl"><b>ISR causado</b></span><span class="rv" id="r-isr"></span></div>
+    <div class="cw-result-row"><span class="rl">− Subsidio al empleo</span><span class="rv" id="r-sub"></span></div>
+    <div class="cw-result-row hi"><span class="rl"><b>ISR a retener</b></span><span class="rv" id="r-ret"></span></div>
+    <div class="cw-result-row net-row"><span class="rl"><b>Neto al trabajador</b></span><span class="rv" id="r-net"></span></div>
+  </div>
+</div>
+
+<div class="sec-h">Ajuste Anual de ISR (Art. 97 LISR)</div>
+<p>En febrero de cada año, el patrón realiza el <strong>cálculo anual del ISR</strong> para los trabajadores que obtuvieron ingresos exclusivamente de la empresa. Se determina si el trabajador pagó de más (saldo a favor → se le devuelve en nómina) o de menos (saldo a cargo → se retiene en nómina).</p>
+
+<div class="box tip"><span class="box-icon">💡</span>El trabajador puede no querer que el patrón realice el ajuste anual (presenta carta de aviso). En ese caso, debe presentar declaración anual por su cuenta ante el SAT.</div>
+
+<div class="quiz" data-q="1">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">Un trabajador tiene ingreso gravable mensual de $20,000. ¿A qué renglón de la tabla ISR 2026 corresponde?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> Renglón 5 (hasta $15,487.71)</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> Renglón 6 ($15,487.72 – $31,236.49) al 21.36%</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Renglón 7 ($31,236.50+) al 23.52%</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Renglón 4 al 16%</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(0)">← LFT</button>
+  <button class="btn btn-primary" onclick="goTo(2)">Siguiente: IMSS →</button>
+</div>
+`
+  },
+
+  // --- M2 ---
+  {
+    icon:"🏥", title:"IMSS — Cuotas y Cálculo",
+    tag:"Seguridad Social", ref:"LSS · Acuerdo ACDO.SA3.HCT.250115 · Tabla 2026",
+    desc:"Ramas del IMSS, cuotas obrero-patronales, SBC, tope salarial y cálculo.",
+    html: `
+<div class="sec-h">Salario Base de Cotización (SBC)</div>
+<p>El SBC es el salario que se registra ante el IMSS para el cálculo de cuotas. Se integra igual que el salario del Art. 84 LFT pero tiene <strong>topes</strong>:</p>
+
+<div class="uma-box">
+  <div class="uma-item"><div class="uma-val">$117.31</div><div class="uma-label">UMA Diaria 2026</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">25 UMAs</div><div class="uma-label">Tope SBC diario</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$2,932.75</div><div class="uma-label">SBC tope/día (25×UMA)</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$89,155.60</div><div class="uma-label">SBC tope mensual aprox.</div></div>
+</div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>El SBC <strong>mínimo</strong> es el Salario Mínimo ($315.04/día en 2026). Si un trabajador gana menos del salario mínimo, se cotiza al mínimo. El SBC <strong>máximo</strong> es 25 UMAs diarias.</div>
+
+<div class="sec-h">Cuotas IMSS 2026 — Detalle por Rama</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Base</th><th>Patrón</th><th>Obrero</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td colspan="5" style="background:var(--surface2); font-weight:700; font-size:0.8rem; color:var(--muted); letter-spacing:0.05em; padding:8px 14px;">ENFERMEDAD Y MATERNIDAD</td></tr>
+<tr><td>Prestaciones en especie — cuota fija</td><td>20.40% SM por cada trabajador</td><td class="green">20.40%</td><td>—</td><td>—</td></tr>
+<tr><td>Prestaciones en especie — excedente</td><td>SBC > 3 SM diarios</td><td class="green">1.10%</td><td class="red">0.40%</td><td>—</td></tr>
+<tr><td>Prestaciones en dinero</td><td>SBC</td><td class="green">0.70%</td><td class="red">0.25%</td><td>—</td></tr>
+<tr><td>Gastos médicos pensionados</td><td>SBC</td><td class="green">1.05%</td><td class="red">0.375%</td><td>—</td></tr>
+<tr><td colspan="5" style="background:var(--surface2); font-weight:700; font-size:0.8rem; color:var(--muted); letter-spacing:0.05em; padding:8px 14px;">INVALIDEZ Y VIDA</td></tr>
+<tr><td>Invalidez y vida</td><td>SBC</td><td class="green">1.75%</td><td class="red">0.625%</td><td>—</td></tr>
+<tr><td colspan="5" style="background:var(--surface2); font-weight:700; font-size:0.8rem; color:var(--muted); letter-spacing:0.05em; padding:8px 14px;">RETIRO, CESANTÍA EN EDAD AVANZADA Y VEJEZ (RCV)</td></tr>
+<tr><td>Retiro</td><td>SBC</td><td class="green">2.00%</td><td>—</td><td>—</td></tr>
+<tr><td>Cesantía y Vejez</td><td>SBC</td><td class="green">3.150%</td><td class="red">1.125%</td><td>—</td></tr>
+<tr><td colspan="5" style="background:var(--surface2); font-weight:700; font-size:0.8rem; color:var(--muted); letter-spacing:0.05em; padding:8px 14px;">GUARDERÍAS Y PRESTACIONES SOCIALES</td></tr>
+<tr><td>Guarderías</td><td>SBC</td><td class="green">1.00%</td><td>—</td><td>—</td></tr>
+<tr><td colspan="5" style="background:var(--surface2); font-weight:700; font-size:0.8rem; color:var(--muted); letter-spacing:0.05em; padding:8px 14px;">RIESGO DE TRABAJO</td></tr>
+<tr><td>Prima de Riesgo de Trabajo</td><td>SBC</td><td class="green">Variable*</td><td>—</td><td>—</td></tr>
+<tr><td colspan="5" style="background:var(--text); color:rgba(255,255,255,0.7); font-size:0.8rem; padding:8px 14px;"><b style="color:#fff">TOTAL APROXIMADO:</b> Patrón ~27-36% del SBC | Obrero ~2.775% + cuota fija</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Prima de Riesgo de Trabajo (Art. 73–74 LSS)</div>
+<p>La prima de riesgo varía por empresa según su <strong>clase de riesgo</strong> y su <strong>siniestralidad real</strong> (Fórmula de Prima). Se actualiza cada año en enero (SIRT).</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Clase</th><th>Actividad ejemplo</th><th>Prima mínima</th><th>Prima media</th><th>Prima máxima</th></tr></thead>
+<tbody>
+<tr><td class="bold">I</td><td>Oficinas, comercio, finanzas</td><td class="mono">0.50%</td><td class="mono">0.54355%</td><td class="mono">1.50%</td></tr>
+<tr><td class="bold">II</td><td>Agroindustria, transporte</td><td class="mono">1.51%</td><td class="mono">1.13065%</td><td class="mono">2.59%</td></tr>
+<tr><td class="bold">III</td><td>Manufactura, minería ligera</td><td class="mono">2.60%</td><td class="mono">2.59840%</td><td class="mono">3.54%</td></tr>
+<tr><td class="bold">IV</td><td>Construcción, química</td><td class="mono">3.55%</td><td class="mono">4.65325%</td><td class="mono">6.55%</td></tr>
+<tr><td class="bold">V</td><td>Minería, demolición, explosivos</td><td class="mono">6.56%</td><td class="mono">7.58750%</td><td class="mono">15.00%</td></tr>
+</tbody>
+</table></div>
+
+<div class="formula">
+<span class="hl">Fórmula Prima SIRT (Art. 74 LSS):</span><br><br>
+Prima = [ <span class="gr">( ST / 365 )</span> × <span class="hl">28</span> + <span class="gr">V × ( I + D )</span> ] × (Prima media clase / 28) × 100<br><br>
+<span class="cm">Donde:</span><br>
+<span class="cm">ST = Días de incapacidad temporal</span><br>
+<span class="cm">V = Variación prima = 0.005</span><br>
+<span class="cm">I = Suma de % de incapacidades permanentes y defunciones</span><br>
+<span class="cm">D = Defunciones</span>
+</div>
+
+<div class="sec-h">Ejemplo Cálculo IMSS Mensual</div>
+<p>Trabajador con SBC = $450/día (30 días). SBC mensual = $13,500. Prima riesgo: 0.54355% (Clase I).</p>
+
+<div class="calc-box">
+<div class="calc-head">📊 Cuotas IMSS — Empleado $13,500 SBC mensual</div>
+<div class="calc-body">
+<div class="calc-row subtotal"><span class="lbl">SBC mensual</span><span class="val">$13,500.00</span></div>
+<div class="calc-row"><span class="lbl">Cuota fija patronal (20.40% × SM×30)</span><span class="val">$1,924.44</span></div>
+<div class="calc-row"><span class="lbl">Excedente EyM patrón 1.10%</span><span class="val">$43.36</span></div>
+<div class="calc-row"><span class="lbl">Prestaciones dinero patrón 0.70%</span><span class="val">$94.50</span></div>
+<div class="calc-row"><span class="lbl">Gastos médicos pensionados patrón 1.05%</span><span class="val">$141.75</span></div>
+<div class="calc-row"><span class="lbl">Invalidez y vida patrón 1.75%</span><span class="val">$236.25</span></div>
+<div class="calc-row"><span class="lbl">Retiro patrón 2.00%</span><span class="val">$270.00</span></div>
+<div class="calc-row"><span class="lbl">Cesantía y vejez patrón 3.15%</span><span class="val">$425.25</span></div>
+<div class="calc-row"><span class="lbl">Guarderías patrón 1.00%</span><span class="val">$135.00</span></div>
+<div class="calc-row"><span class="lbl">Riesgo trabajo patrón 0.54355%</span><span class="val">$73.38</span></div>
+<div class="calc-row total"><span class="lbl">TOTAL CUOTA PATRONAL</span><span class="val">$3,122.58</span></div>
+<div class="calc-row"><span class="lbl">Excedente EyM obrero 0.40%</span><span class="val deduct" style="color:var(--red)">−$15.76</span></div>
+<div class="calc-row"><span class="lbl">Prestaciones dinero obrero 0.25%</span><span class="val deduct" style="color:var(--red)">−$33.75</span></div>
+<div class="calc-row"><span class="lbl">Gastos médicos pensionados obrero 0.375%</span><span class="val deduct" style="color:var(--red)">−$50.63</span></div>
+<div class="calc-row"><span class="lbl">Invalidez y vida obrero 0.625%</span><span class="val deduct" style="color:var(--red)">−$84.38</span></div>
+<div class="calc-row"><span class="lbl">Cesantía y vejez obrero 1.125%</span><span class="val deduct" style="color:var(--red)">−$151.88</span></div>
+<div class="calc-row net"><span class="lbl">DESCUENTO OBRERO TOTAL</span><span class="val">$336.40</span></div>
+</div>
+</div>
+
+<div class="quiz" data-q="2">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuál es el tope máximo del SBC diario para cotizar al IMSS en 2026?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 10 UMAs diarias ($1,131.40)</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> 25 UMAs diarias ($2,932.75)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> 20 Salarios Mínimos ($6,300.80)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> No hay tope para el SBC</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(1)">← ISR</button>
+  <button class="btn btn-primary" onclick="goTo(3)">Siguiente: INFONAVIT →</button>
+</div>
+`
+  },
+
+  // --- M3 ---
+  {
+    icon:"🏠", title:"INFONAVIT y FONACOT",
+    tag:"Vivienda & Créditos", ref:"Ley INFONAVIT · Art. 29 · Portal FONACOT",
+    desc:"Aportaciones patronales, descuentos por crédito, portales y trámites.",
+    html: `
+<div class="sec-h">Aportación Patronal INFONAVIT</div>
+<p>El patrón tiene la obligación de aportar el <strong>5% del SBC</strong> al INFONAVIT de cada trabajador. Esta aportación <strong>no se le descuenta al trabajador</strong>; es un costo patronal.</p>
+
+<div class="uma-box">
+  <div class="uma-item"><div class="uma-val">5%</div><div class="uma-label">Aportación patrón</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">25 UMAs</div><div class="uma-label">Tope SBC</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$4,457.78</div><div class="uma-label">Aportación máx/mes</div></div>
+</div>
+
+<div class="formula">
+<span class="hl">Aportación INFONAVIT mensual =</span> SBC mensual × 5%<br><br>
+Ejemplo: SBC $13,500 × 5% = <span class="gr">$675.00 / mes</span>
+</div>
+
+<div class="sec-h">Descuentos por Crédito INFONAVIT</div>
+<p>Cuando el trabajador tiene un <strong>crédito INFONAVIT activo</strong>, el patrón retiene y entera el descuento. Existen dos tipos de crédito:</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo crédito</th><th>Descuento en</th><th>Factor</th><th>Cómo se determina</th></tr></thead>
+<tbody>
+<tr><td class="bold">VSM (Veces de Salario Mínimo)</td><td>% del salario diario integrado</td><td>Variable según crédito</td><td>La tabla de descuentos INFONAVIT por VSM</td></tr>
+<tr><td class="bold">Pesos (nuevos créditos)</td><td>Importe fijo mensual en $</td><td>Fijo</td><td>Se informa el monto exacto al patrón</td></tr>
+<tr><td class="bold">UMAs (post-2013)</td><td>% de UMAs</td><td>Factor × UMA mensual</td><td>Factor de descuento × $3,440.71</td></div></td></tr>
+</tbody>
+</table></div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>El patrón recibe el aviso de retención directamente del portal INFONAVIT. <strong>Es obligatorio hacer el descuento</strong> en cada nómina. Si el trabajador no recibe nómina suficiente, el patrón debe informarlo al INFONAVIT (subcuenta de vivienda nunca se detiene).</div>
+
+<div class="sec-h">Portal INFONAVIT — Trámites Clave</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Trámite</th><th>Sistema/Portal</th><th>Periodicidad</th></tr></thead>
+<tbody>
+<tr><td>Pago de aportaciones y amortizaciones</td><td><strong>SIPARE</strong></td><td>Bimestral (bim. impar)</td></tr>
+<tr><td>Consulta de créditos y descuentos</td><td><strong>Portal Empresarial INFONAVIT</strong></td><td>Continua</td></tr>
+<tr><td>Aviso de retención de descuentos</td><td>Portal Empresarial</td><td>Cuando existe crédito activo</td></tr>
+<tr><td>Consulta de saldo subcuenta vivienda</td><td>Mi Cuenta INFONAVIT (trabajador)</td><td>Continua</td></tr>
+<tr><td>Alta/baja/modificación salarial</td><td><strong>IDSE</strong></td><td>Cuando ocurra el movimiento</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">FONACOT — Fondo Nacional del Consumo del Trabajador</div>
+<p>FONACOT otorga créditos a los trabajadores para consumo. El patrón actúa como retenedor del descuento mensual.</p>
+
+<div class="box info"><span class="box-icon">ℹ️</span>Para que el patrón pueda realizar retenciones de FONACOT, la <strong>empresa debe estar afiliada</strong> al instituto. La afiliación es voluntaria pero ampliamente usada. El descuento se aplica como deducción post-impuesto (no es pre-ISR).</div>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Aspecto</th><th>Detalle</th></tr></thead>
+<tbody>
+<tr><td>¿Es obligatorio para el patrón?</td><td>No, pero si está afiliado debe retener y enterar</td></tr>
+<tr><td>¿Se descuenta antes o después de ISR?</td><td>Post-impuesto (no afecta base ISR)</td></tr>
+<tr><td>¿Límite de descuento?</td><td>No puede exceder el 30% del salario neto</td></tr>
+<tr><td>¿Dónde se paga?</td><td>Portal FONACOT (fonacot.gob.mx)</td></tr>
+<tr><td>Periodicidad de pago</td><td>Mensual, los primeros 17 días del mes siguiente</td></tr>
+</tbody>
+</table></div>
+
+<div class="quiz" data-q="3">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿La aportación patronal de INFONAVIT del 5% se le descuenta al trabajador?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> Sí, se descuenta de su nómina mensual</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> No, es un costo 100% patronal</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Se divide: 2.5% patrón y 2.5% trabajador</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Solo cuando el trabajador tiene crédito activo</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(2)">← IMSS</button>
+  <button class="btn btn-primary" onclick="goTo(4)">Siguiente: Exentos y Gravados →</button>
+</div>
+`
+  },
+
+  // --- M4 ---
+  {
+    icon:"💰", title:"Conceptos Exentos y Gravados",
+    tag:"ISR & IMSS", ref:"Art. 93 LISR · Art. 27 LSS · UMA 2026",
+    desc:"Tabla completa de exenciones de ISR e IMSS, con UMAs y ejemplos.",
+    html: `
+<div class="sec-h">¿Por qué importa la clasificación exento/gravado?</div>
+<p>Cada concepto de nómina tiene una parte <strong>exenta</strong> (no paga ISR ni cotiza al IMSS) y una parte <strong>gravada</strong>. Identificar correctamente esta división es fundamental para el cálculo correcto de retenciones y cuotas.</p>
+
+<div class="uma-box">
+  <div class="uma-item"><div class="uma-val">$117.31</div><div class="uma-label">UMA Diaria 2026</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$3,440.71</div><div class="uma-label">UMA Mensual</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$41,288.52</div><div class="uma-label">UMA Anual</div></div>
+</div>
+
+<div class="sec-h">Tabla Maestra — Conceptos de Nómina 2026</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Art. LISR</th><th>Exento ISR</th><th>Gravado ISR</th><th>¿Integra IMSS?</th></tr></thead>
+<tbody>
+<tr><td class="bold">Sueldo / Salario base</td><td class="mono">Art. 94</td><td class="red">—</td><td class="bold">100% gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Horas extras (primeras 9 hrs/sem)</td><td class="mono">Art. 93 fr. I</td><td class="green">50% exento hasta 5 SM/sem</td><td class="red">Excedente gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Horas extras (>9 hrs o >5SM)</td><td class="mono">Art. 93 fr. I</td><td class="red">Sin exención</td><td class="bold">100% gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Aguinaldo</td><td class="mono">Art. 93 fr. XIV</td><td class="green">30 días UMA ($3,519.30)</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Prima Vacacional</td><td class="mono">Art. 93 fr. XIV</td><td class="green">15 días UMA ($1,759.65)</td><td class="red">Excedente gravado</td><td class="green bold">Sí (parte prop.)</td></tr>
+<tr><td class="bold">Vacaciones (días de descanso)</td><td class="mono">—</td><td class="red">No exento</td><td class="bold">100% gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">PTU (reparto de utilidades)</td><td class="mono">Art. 93 fr. XIV</td><td class="green">15 días UMA ($1,697.10)</td><td class="red">Excedente gravado</td><td class="red">No integra IMSS</td></tr>
+<tr><td class="bold">Prima de antigüedad</td><td class="mono">Art. 93 fr. XIII</td><td class="green">90 días UMA por año servicio</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Indemnización (20 días por año)</td><td class="mono">Art. 93 fr. XIII</td><td class="green">90 días UMA por año servicio</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Fondo de ahorro</td><td class="mono">Art. 93 fr. XI</td><td class="green">13% del salario (máx. SMG)</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Caja de ahorro</td><td class="mono">Art. 93 fr. XI</td><td class="green">Igual que fondo de ahorro</td><td class="red">Excedente</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Vales de despensa</td><td class="mono">Art. 93 fr. XIV</td><td class="green">40% UMA mensual ($1,426.49)</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Vales de gasolina</td><td class="mono">Art. 93 fr. XIV</td><td class="red">Sin exención específica*</td><td class="bold">100% gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Previsión social (becas, salud, etc.)</td><td class="mono">Art. 93 fr. VIII</td><td class="green">1 SMG diario × días del período</td><td class="red">Excedente gravado</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Ayuda para transporte</td><td class="mono">Art. 93 fr. IX</td><td class="green">Hasta $315.04/día (si es comprobable)</td><td class="red">Excedente</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Tiempo extra nocturno en día festivo</td><td class="mono">Art. 93 fr. I</td><td class="green">50% exento hasta 5 SMG/sem</td><td class="red">Excedente</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Prima dominical</td><td class="mono">Art. 93 fr. XIV</td><td class="green">1 SM diario ($315.04)</td><td class="red">Excedente gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Comisiones</td><td class="mono">Art. 94</td><td class="red">—</td><td class="bold">100% gravado</td><td class="green bold">Sí</td></tr>
+<tr><td class="bold">Seguro de vida (prima)</td><td class="mono">Art. 93 fr. XXI</td><td class="green">Hasta 90 días UMA anuales</td><td class="red">Excedente</td><td class="red">No integra</td></tr>
+</tbody>
+</table></div>
+
+<div class="box danger"><span class="box-icon">🚨</span><strong>Reforma 2016:</strong> A partir de 2016 las exenciones de ISR se calculan en <strong>UMAs</strong> (no en salarios mínimos). El IMSS, sin embargo, sigue usando el Salario Mínimo como referencia para algunas cuotas. Nunca confundir UMA con SM.</div>
+
+<div class="sec-h">Ejemplo: Aguinaldo — Exento vs Gravado</div>
+<p>Trabajador con salario diario de $500. Aguinaldo = 15 días (mínimo LFT).</p>
+
+<div class="calc-box">
+<div class="calc-head">📊 Aguinaldo — ISR 2026</div>
+<div class="calc-body">
+<div class="calc-row subtotal"><span class="lbl">Aguinaldo total (15 días × $500)</span><span class="val">$7,500.00</span></div>
+<div class="calc-row"><span class="lbl">Exento ISR: 30 días UMA ($117.31 × 30)</span><span class="val" style="color:var(--green)">$3,519.30 exento</span></div>
+<div class="calc-row deduct"><span class="lbl">Gravado ISR ($7,500 − $3,394.20)</span><span class="val">$4,105.80</span></div>
+<div class="calc-row total"><span class="lbl">Base gravable para ISR</span><span class="val">$4,105.80</span></div>
+</div>
+</div>
+
+<div class="sec-h">Ejemplo: Prima Vacacional</div>
+<p>Trabajador con salario diario $600, 6 días de vacaciones (1er año), prima vacacional mínima 25%.</p>
+
+<div class="calc-box">
+<div class="calc-head">📊 Prima Vacacional — ISR 2026</div>
+<div class="calc-body">
+<div class="calc-row"><span class="lbl">Días de vacaciones (1er año)</span><span class="val">6 días</span></div>
+<div class="calc-row"><span class="lbl">Prima vacacional (25% × 6 días × $600)</span><span class="val">$900.00</span></div>
+<div class="calc-row"><span class="lbl">Exento: 15 días UMA ($117.31 × 15)</span><span class="val" style="color:var(--green)">$1,759.65</span></div>
+<div class="calc-row net"><span class="lbl">ISR sobre prima vacacional</span><span class="val">$0 (exento total pues $900 &lt; $1,697.10)</span></div>
+</div>
+</div>
+
+<div class="quiz" data-q="4">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuántos días de UMA es la exención de ISR para el aguinaldo en 2026?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 15 días UMA</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">B</span> 15 días de salario mínimo</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">C</span> 30 días UMA ($3,394.20)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> 90 días UMA</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(3)">← INFONAVIT</button>
+  <button class="btn btn-primary" onclick="goTo(5)">Siguiente: PTU →</button>
+</div>
+`
+  },
+
+  // --- M5 ---
+  {
+    icon:"📈", title:"PTU — Participación de Utilidades",
+    tag:"Derechos laborales", ref:"Art. 117–131 LFT · Art. 9 LISR",
+    desc:"Cálculo de PTU, días y salario, exención ISR, plazos y trabajadores excluidos.",
+    html: `
+<div class="sec-h">¿Qué es la PTU?</div>
+<p>La <strong>Participación de los Trabajadores en las Utilidades (PTU)</strong> es un derecho constitucional (Art. 123 CPEUM, fr. IX) que otorga a los trabajadores el <strong>10% de la utilidad fiscal</strong> de la empresa. Se paga dentro de los 60 días siguientes a la presentación de la declaración anual (mayo para personas morales, abril para personas físicas).</p>
+
+<div class="box info"><span class="box-icon">ℹ️</span><strong>Plazo de pago 2026:</strong> Personas morales → a más tardar <strong>31 de mayo 2026</strong>. Personas físicas → a más tardar <strong>30 de junio 2026</strong>. (Declaración anual presentada en marzo/abril).</div>
+
+<div class="sec-h">Trabajadores con Derecho a PTU</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tienen derecho ✅</th><th>NO tienen derecho ❌</th></tr></thead>
+<tbody>
+<tr><td>Trabajadores con relación laboral durante el año</td><td>Directores, administradores y gerentes generales</td></tr>
+<tr><td>Trabajadores de planta, confianza y eventuales (>60 días)</td><td>Trabajadores con menos de 60 días laborados en el año</td></tr>
+<tr><td>Trabajadoras en licencia de maternidad</td><td>Trabajadores domésticos</td></tr>
+<tr><td>Trabajadores con incapacidad temporal del IMSS</td><td>Socios de cooperativas</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Fórmula de Cálculo PTU</div>
+<p>La PTU se divide en <strong>dos partes iguales (50% cada una)</strong>:</p>
+
+<div class="formula">
+<span class="hl">PTU total = Utilidad fiscal × 10%</span><br><br>
+<span class="hl">PARTE 1 (50%):</span> Se reparte en proporción a los DÍAS TRABAJADOS<br>
+  Factor días = PTU parte 1 ÷ Total días laborados todos los trabajadores<br>
+  PTU por trabajador = Factor días × Días laborados del trabajador<br><br>
+<span class="hl">PARTE 2 (50%):</span> Se reparte en proporción al SALARIO PERCIBIDO<br>
+  Factor salario = PTU parte 2 ÷ Total de salarios anuales pagados<br>
+  PTU por trabajador = Factor salario × Salario anual del trabajador<br><br>
+<span class="gr">PTU individual = Parte 1 + Parte 2</span>
+</div>
+
+<div class="sec-h">Tope de PTU para Trabajadores de Confianza</div>
+<p>Los trabajadores de confianza no pueden recibir una PTU mayor al equivalente de un <strong>20% más</strong> que el trabajador sindicalizado o de planta de mayor PTU.</p>
+
+<div class="sec-h">Exención de ISR sobre PTU</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Exento ISR 2026</th><th>Gravado</th></tr></thead>
+<tbody>
+<tr><td class="bold">PTU recibida</td><td class="green">15 días de UMA = <strong>$1,697.10</strong></td><td class="red">Excedente de $1,697.10 es gravado</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Ejemplo Completo PTU</div>
+<div class="calc-box">
+<div class="calc-head">📊 Empresa XYZ — PTU 2026 (3 trabajadores)</div>
+<div class="calc-body">
+<div class="calc-row subtotal"><span class="lbl">Utilidad fiscal del ejercicio</span><span class="val">$500,000.00</span></div>
+<div class="calc-row"><span class="lbl">PTU total (10%)</span><span class="val">$50,000.00</span></div>
+<div class="calc-row"><span class="lbl">PTU Parte 1 (50% por días)</span><span class="val">$25,000.00</span></div>
+<div class="calc-row"><span class="lbl">PTU Parte 2 (50% por salario)</span><span class="val">$25,000.00</span></div>
+</div>
+</div>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Trabajador</th><th>Días trab.</th><th>Salario anual</th><th>PTU días</th><th>PTU salario</th><th>PTU total</th><th>Exento</th><th>Gravado</th></tr></thead>
+<tbody>
+<tr><td>Ana López</td><td>365</td><td>$120,000</td><td class="mono">$8,108</td><td class="mono">$10,909</td><td class="bold">$19,017</td><td class="green mono">$1,697.10</td><td class="red mono">$17,320</td></tr>
+<tr><td>Juan García</td><td>300</td><td>$84,000</td><td class="mono">$6,664</td><td class="mono">$7,636</td><td class="bold">$14,300</td><td class="green mono">$1,697.10</td><td class="red mono">$12,603</td></tr>
+<tr><td>María Ruiz</td><td>180</td><td>$60,000</td><td class="mono">$3,997</td><td class="mono">$5,455</td><td class="bold">$9,452</td><td class="green mono">$1,697.10</td><td class="red mono">$7,755</td></tr>
+<tr class="subtotal"><td><b>Totales</b></td><td>845</td><td>$264,000</td><td class="mono">$25,000</td><td class="mono">$25,000</td><td class="bold">$50,000</td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>La PTU se incluye en el CFDI de nómina con el código <strong>P001</strong> en el complemento de nómina 1.2. El SAT cruza los datos con la declaración anual de la empresa. Diferencias generan requerimientos.</div>
+
+<div class="quiz" data-q="5">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cómo se divide la PTU para su reparto entre trabajadores?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 100% en partes iguales entre todos los trabajadores</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> 50% proporcional a días trabajados + 50% proporcional al salario percibido</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> 70% por salario y 30% por antigüedad</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> 100% en proporción al salario anual</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(4)">← Exentos/Gravados</button>
+  <button class="btn btn-primary" onclick="goTo(6)">Siguiente: Finiquitos e Indemnizaciones →</button>
+</div>
+`
+  },
+
+  // --- M6 ---
+  {
+    icon:"📝", title:"Finiquitos, Liquidaciones e Indemnizaciones",
+    tag:"Terminación laboral", ref:"Art. 49, 53–55, 162, 433, 436 LFT",
+    desc:"Cálculo de finiquito, indemnización constitucional, 3 meses, 20 días, prima antigüedad.",
+    html: `
+<div class="sec-h">Tipos de Terminación Laboral</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo</th><th>Causa</th><th>Qué se paga</th></tr></thead>
+<tbody>
+<tr><td class="bold">Renuncia voluntaria</td><td>El trabajador decide irse</td><td>Finiquito (proporcionales)</td></tr>
+<tr><td class="bold">Rescisión sin responsabilidad patronal</td><td>Falta justificada (Art. 47 LFT)</td><td>Finiquito + prima antigüedad</td></tr>
+<tr><td class="bold">Rescisión sin responsabilidad del trabajador</td><td>Incumplimiento del patrón (Art. 51 LFT)</td><td>Indemnización constitucional + finiquito</td></tr>
+<tr><td class="bold">Despido injustificado</td><td>El patrón rescinde sin causa justificada</td><td>Indemnización constitucional + finiquito</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Finiquito — Elementos Básicos</div>
+<p>El finiquito se paga en todos los casos de terminación. Incluye los conceptos devengados y no pagados:</p>
+
+<div class="formula">
+<span class="hl">FINIQUITO =</span><br>
+<span class="gr">  1. Días laborados del último período no pagado</span><br>
+<span class="gr">  2. Partes proporcionales de:</span><br>
+     · Vacaciones no gozadas (proporcional al año)<br>
+     · Prima vacacional (25% mínimo de vacaciones no gozadas)<br>
+     · Aguinaldo proporcional (15 días × días trabajados / 365)<br>
+<span class="cm">     · Partes prop. de otras prestaciones contractuales si aplica</span>
+</div>
+
+<div class="sec-h">Indemnización Constitucional (Art. 49 y 50 LFT)</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Base de cálculo</th><th>Importe</th></tr></thead>
+<tbody>
+<tr><td class="bold">3 meses de salario</td><td>Salario diario integrado × 90</td><td>Variable</td></tr>
+<tr><td class="bold">20 días por año de servicio</td><td>SDI × 20 × años completos</td><td>Variable</td></tr>
+<tr><td class="bold">Prima de antigüedad</td><td>12 días de SM por año (Art. 162)</td><td>Max. 2× SM diario por día</td></tr>
+</tbody>
+</table></div>
+
+<div class="box lft"><span class="box-icon">📜</span><div><strong>Art. 162 LFT:</strong> Prima de antigüedad = 12 días de salario por cada año de servicio. Límite: el salario máximo es el doble del salario mínimo general ($315.04 × 2 = $630.08/día). Si el trabajador gana más, se usa el doble del SM para calcular.</div></div>
+
+<div class="sec-h">Ejemplo Completo — Despido Injustificado</div>
+<p>Trabajador: Ana Torres. Salario diario: $600. SDI: $670. Antigüedad: 5 años 3 meses. Último período: 15 días sin pagar.</p>
+
+<div class="calc-box">
+<div class="calc-head">📊 Liquidación — Ana Torres</div>
+<div class="calc-body">
+<div class="calc-row subtotal"><span class="lbl">SDI (Salario Diario Integrado)</span><span class="val">$670.00/día</span></div>
+<div class="calc-row"><span class="lbl">A) Días pendientes (15 días × $600)</span><span class="val">$9,000.00</span></div>
+<div class="calc-row"><span class="lbl">B) Vacaciones prop. (5.25 años → 14 días × 3/12 × $600)</span><span class="val">$2,100.00</span></div>
+<div class="calc-row"><span class="lbl">C) Prima vacacional (25% × $2,100)</span><span class="val">$525.00</span></div>
+<div class="calc-row"><span class="lbl">D) Aguinaldo prop. (15 × 270/365 × $600)</span><span class="val">$6,657.53</span></div>
+<div class="calc-row subtotal"><span class="lbl">FINIQUITO</span><span class="val">$18,282.53</span></div>
+<div class="calc-row"><span class="lbl">E) 3 meses (90 días × $670 SDI)</span><span class="val">$60,300.00</span></div>
+<div class="calc-row"><span class="lbl">F) 20 días × año (20 × 5.25 × $670)</span><span class="val">$70,350.00</span></div>
+<div class="calc-row"><span class="lbl">G) Prima antigüedad (12 días × 5.25 × $630.08 tope)</span><span class="val">$39,695.04</span></div>
+<div class="calc-row subtotal"><span class="lbl">INDEMNIZACIÓN</span><span class="val">$165,778.80</span></div>
+<div class="calc-row total"><span class="lbl">TOTAL LIQUIDACIÓN</span><span class="val">$184,061.33</span></div>
+</div>
+</div>
+
+<div class="sec-h">ISR sobre Liquidaciones e Indemnizaciones</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Exento ISR (Art. 93 fr. XIII)</th></tr></thead>
+<tbody>
+<tr><td>Indemnización (3 meses + 20 días)</td><td class="green">90 días de UMA <strong>× años de servicio</strong> ($117.31 × 90 × años)</td></tr>
+<tr><td>Prima de antigüedad</td><td class="green">90 días de UMA × años de servicio</td></tr>
+<tr><td>Retiro voluntario (Art. 93 fr. XIII)</td><td class="green">90 días de UMA × años</td></tr>
+</tbody>
+</table></div>
+
+<div class="formula">
+<span class="hl">Exento indemnización =</span> $117.31 × 90 días × años de servicio<br><br>
+Ejemplo: 5 años de servicio → $117.31 × 90 × 5 = <span class="gr">$52,789.50 exento</span><br>
+Indemnización total: $165,778.80 − $52,789.50 = <span class="rd">$112,989.30 gravado</span>
+</div>
+
+<div class="quiz" data-q="6">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Qué incluye el FINIQUITO (a diferencia de la indemnización)?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 3 meses de salario y 20 días por año</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> Días trabajados pendientes + partes proporcionales de vacaciones, prima vacacional y aguinaldo</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Prima de antigüedad únicamente</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Solo se paga en despidos injustificados</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(5)">← PTU</button>
+  <button class="btn btn-primary" onclick="goTo(7)">Siguiente: Sistemas IDSE/SUA →</button>
+</div>
+`
+  },
+
+  // --- M7 ---
+  {
+    icon:"💻", title:"Sistemas: IDSE, SUA, SIPARE",
+    tag:"Sistemas IMSS", ref:"IMSS · IDSE · SUA · SIPARE · CFDI Nómina",
+    desc:"Alta de empleados, movimientos afiliatorios, liquidación de cuotas y CFDI.",
+    html: `
+<div class="sec-h">IDSE — IMSS Desde Su Empresa</div>
+<p>El <strong>IDSE</strong> es el portal del IMSS que permite a los patrones realizar los movimientos afiliatorios de sus trabajadores de manera electrónica. Requiere el <strong>Certificado Digital IMSS (FIEL del patrón)</strong>.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Movimiento</th><th>Código</th><th>Plazo máximo</th><th>Sistema</th></tr></thead>
+<tbody>
+<tr><td class="bold">Alta de trabajador</td><td class="mono">08</td><td class="red bold">Mismo día de ingreso</td><td>IDSE / Escritorio Virtual</td></tr>
+<tr><td class="bold">Baja de trabajador</td><td class="mono">02</td><td>5 días hábiles siguientes</td><td>IDSE / Escritorio Virtual</td></tr>
+<tr><td class="bold">Modificación salarial</td><td class="mono">07</td><td>5 días hábiles</td><td>IDSE</td></tr>
+<tr><td class="bold">Reingreso</td><td class="mono">08 (con fecha reingreso)</td><td>Mismo día</td><td>IDSE</td></tr>
+<tr><td class="bold">Ausentismo / incapacidad</td><td class="mono">11</td><td>Cuando ocurra</td><td>IDSE</td></tr>
+</tbody>
+</table></div>
+
+<div class="box danger"><span class="box-icon">🚨</span>El <strong>alta debe presentarse antes o el mismo día</strong> que el trabajador inicie actividades. Un alta extemporánea (tardía) puede generar capitales constitutivos (reembolso de prestaciones IMSS) y multas de hasta <strong>350 UMAs ($39,599.00)</strong>.</div>
+
+<div class="sec-h">Proceso de Alta en IDSE — Paso a Paso</div>
+<div class="formula">
+<span class="hl">DOCUMENTOS NECESARIOS:</span><br>
+<span class="gr">· NSS (Número de Seguridad Social) del trabajador</span><br>
+<span class="gr">· CURP</span><br>
+<span class="gr">· Nombre completo</span><br>
+<span class="gr">· Fecha de nacimiento</span><br>
+<span class="gr">· Salario Base de Cotización diario</span><br>
+<span class="gr">· Tipo de contrato (base, eventual, por obra)</span><br>
+<span class="gr">· Jornada (completa, reducida, por hora)</span><br><br>
+<span class="hl">PASOS EN IDSE:</span><br>
+1. Acceder a idse.imss.gob.mx con FIEL del patrón<br>
+2. Módulo → "Movimientos Afiliatorios"<br>
+3. Tipo movimiento: Alta (08)<br>
+4. Ingresar datos del trabajador<br>
+5. Confirmar SBC inicial<br>
+6. Enviar movimiento → Sistema genera acuse<br>
+7. Guardar acuse de recibo
+</div>
+
+<div class="sec-h">SUA — Sistema Único de Autodeterminación</div>
+<p>El <strong>SUA</strong> es el software de escritorio del IMSS para calcular las cuotas obrero-patronales y generar los archivos de pago. Se usa principalmente para la <strong>liquidación bimestral</strong>.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Función del SUA</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>Cálculo de cuotas</td><td>Calcula automáticamente cuotas patronales y obreras con SBCs registrados</td></tr>
+<tr><td>Generación de archivos EBA</td><td>Genera el archivo para pago en ventanilla bancaria o SIPARE</td></tr>
+<tr><td>Registro de movimientos</td><td>Altas, bajas, modificaciones de salario, ausentismos</td></tr>
+<tr><td>Reporte de nómina</td><td>Genera el listado de trabajadores con SBC y cuotas</td></tr>
+<tr><td>Carga de XML</td><td>Permite importar movimientos desde Excel o sistemas de nómina</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">SIPARE — Sistema de Pago Referenciado</div>
+<p>SIPARE es el sistema para generar la <strong>línea de captura</strong> y pagar cuotas al IMSS e INFONAVIT en bancos autorizados o en línea.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Bimestre</th><th>Fecha límite</th></tr></thead>
+<tbody>
+<tr><td>Ene-Feb</td><td>Bimestre 1</td><td class="bold red">17 de marzo</td></tr>
+<tr><td>Mar-Abr</td><td>Bimestre 2</td><td class="bold red">17 de mayo</td></tr>
+<tr><td>May-Jun</td><td>Bimestre 3</td><td class="bold red">17 de julio</td></tr>
+<tr><td>Jul-Ago</td><td>Bimestre 4</td><td class="bold red">17 de septiembre</td></tr>
+<tr><td>Sep-Oct</td><td>Bimestre 5</td><td class="bold red">17 de noviembre</td></tr>
+<tr><td>Nov-Dic</td><td>Bimestre 6</td><td class="bold red">17 de enero siguiente</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">CFDI de Nómina (Complemento Nómina 1.2)</div>
+<p>El <strong>CFDI de nómina</strong> es el comprobante fiscal obligatorio de cada pago de salario. El SAT requiere que se emita por cada período de pago antes del último día del mes en que se realizó el pago.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Campo CFDI Nómina</th><th>¿Qué contiene?</th></tr></thead>
+<tbody>
+<tr><td>TipoNomina</td><td>O = Ordinaria | E = Extraordinaria</td></tr>
+<tr><td>FechaPago</td><td>Fecha real del pago</td></tr>
+<tr><td>FechaInicialPago / FechaFinalPago</td><td>Período que abarca la nómina</td></tr>
+<tr><td>TotalPercepciones</td><td>Suma de todos los ingresos</td></tr>
+<tr><td>TotalDeducciones</td><td>Suma de todos los descuentos</td></tr>
+<tr><td>TotalOtrosPagos</td><td>Subsidio al empleo pagado al trabajador</td></tr>
+<tr><td>TipoContrato</td><td>Catálogo SAT: 01=Base, 02=Eventual, etc.</td></tr>
+<tr><td>Percepciones/Deducciones</td><td>Detalle de cada concepto con Clave SAT</td></tr>
+</tbody>
+</table></div>
+
+<div class="box tip"><span class="box-icon">💡</span>El SAT realiza cruces automáticos entre el CFDI de nómina y la declaración anual del ISR de la empresa. Si hay diferencias (montos de nómina vs ISR retenido declarado), el SAT genera requerimientos o cartas invitación.</div>
+
+<div class="quiz" data-q="7">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuál es el plazo máximo para dar de alta a un trabajador en el IMSS (IDSE)?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 5 días hábiles después del ingreso</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> El mismo día que el trabajador inicia actividades</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Dentro del mes en que inicia</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Antes del primer pago de nómina</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(6)">← Finiquitos</button>
+  <button class="btn btn-primary" onclick="goTo(8)">Siguiente: Previsión Social →</button>
+</div>
+`
+  },
+
+  // --- M8 ---
+  {
+    icon:"🛡️", title:"Previsión Social y Beneficios",
+    tag:"Beneficios", ref:"Art. 7, 93 fr. VIII LISR · RMF 2026",
+    desc:"Vales, fondos de ahorro, seguro de vida, becas y su tratamiento fiscal.",
+    html: `
+<div class="sec-h">¿Qué es la Previsión Social?</div>
+<p>La previsión social comprende las erogaciones del patrón en favor de los trabajadores que tienen como objetivo <strong>mejorar su bienestar</strong>. Están parcialmente o totalmente exentas de ISR pero deben cumplir requisitos específicos del Art. 7 y 93 de la LISR.</p>
+
+<div class="sec-h">Requisitos para que la Previsión Social sea Deducible para el Patrón</div>
+<div class="box info"><span class="box-icon">ℹ️</span>Para que el patrón pueda deducir la previsión social para ISR empresarial, debe otorgarse de manera <strong>general</strong> (a todos los trabajadores del mismo nivel o categoría), no discriminatoria.</div>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concepto</th><th>Exento ISR trabajador</th><th>Deducible para patrón</th><th>¿Integra SBC IMSS?</th></tr></thead>
+<tbody>
+<tr><td class="bold">Vales de despensa (tarjeta electrónica)</td><td class="green">Hasta 40% UMA mensual = $1,376.28</td><td class="green">Sí, si son electrónicos</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Fondo de ahorro</td><td class="green">Hasta 13% del salario anual (máx. 1 SMG)</td><td class="green">Sí, si hay aportación simétrica trabajador-patrón</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Becas educativas (hijos)</td><td class="green">Hasta 1 SMG diario × días del período</td><td class="green">Sí</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Seguro de gastos médicos mayores</td><td class="green">Totalmente exento si es de manera general</td><td class="green">Sí</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Seguro de vida (prima)</td><td class="green">Hasta 90 días UMA anuales = $10,182.60</td><td class="green">Sí</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Caja de ahorro</td><td class="green">Igual que fondo de ahorro</td><td class="green">Sí</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Ayuda para lentes</td><td class="green">Exento (previsión social)</td><td class="green">Sí, si es general</td><td class="red">No integra</td></tr>
+<tr><td class="bold">Uniformes y herramientas de trabajo</td><td class="green">Totalmente exento</td><td class="green">Sí</td><td class="red">No integra</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Vales de Despensa — Detalle 2026</div>
+<div class="uma-box">
+  <div class="uma-item"><div class="uma-val">40%</div><div class="uma-label">UMA mensual</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">$1,376.28</div><div class="uma-label">Monto exento/mes</div></div>
+  <div class="uma-divider"></div>
+  <div class="uma-item"><div class="uma-val">Electrónicos</div><div class="uma-label">Requisito deducibilidad</div></div>
+</div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>Los vales de despensa en papel ya NO son deducibles para el patrón desde 2014 (reforma fiscal). Solo los electrónicos (tarjetas tipo Sodexo, Edenred, Up, etc.) son deducibles para el patrón. El excedente del tope es gravable para el trabajador.</div>
+
+<div class="sec-h">Fondo de Ahorro — Condiciones</div>
+<div class="formula">
+<span class="hl">Condiciones para exención (Art. 93 fr. XI LISR):</span><br>
+1. Patrón y trabajador aportan la misma cantidad (simétrico)<br>
+2. El trabajador solo puede retirar una vez al año<br>
+3. La aportación del patrón no excede 13% del salario del trabajador<br>
+4. Ni la aportación ni el retiro exceden 1.3× el SMG<br><br>
+<span class="hl">Exención =</span> La parte que no exceda del 13% del salario anual<br>
+Ejemplo: Salario anual $120,000 → 13% = $15,600 exento
+</div>
+
+<div class="quiz" data-q="8">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Qué monto máximo mensual de vales de despensa está exento de ISR para el trabajador en 2026?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> $1,000.00 mensuales</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> $1,376.28 (40% de la UMA mensual)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> $3,440.71 (UMA mensual completa)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> No tienen exención los vales de despensa</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(7)">← Sistemas IMSS</button>
+  <button class="btn btn-primary" onclick="goTo(9)">Siguiente: Aguinaldo →</button>
+</div>
+`
+  },
+
+  // --- M9 ---
+  {
+    icon:"🎄", title:"Aguinaldo, Vacaciones y Prima",
+    tag:"Prestaciones LFT", ref:"Art. 76, 80, 87 LFT · Art. 93 LISR",
+    desc:"Cálculo legal de aguinaldo, tabla de vacaciones 2024, prima vacacional y ISR.",
+    html: `
+<div class="sec-h">Aguinaldo (Art. 87 LFT)</div>
+<p>El aguinaldo es una prestación <strong>obligatoria</strong> equivalente a mínimo <strong>15 días de salario</strong>. Se paga antes del <strong>20 de diciembre</strong> de cada año.</p>
+
+<div class="formula">
+<span class="hl">Aguinaldo proporcional =</span><br>
+  (Salario diario × 15 días) × (Días trabajados en el año / 365)<br><br>
+Trabajador ingresó el 1° de julio: días trabajados = 184<br>
+Salario diario: $600<br>
+Aguinaldo = $600 × 15 × (184/365) = <span class="gr">$4,536.99</span><br><br>
+<span class="hl">Exento ISR:</span> 30 días UMA = $117.31 × 30 = <span class="gr">$3,519.30</span><br>
+<span class="rd">Gravado: $4,536.99 − $3,394.20 = $1,142.79</span>
+</div>
+
+<div class="sec-h">Tabla de Vacaciones 2024 (Reforma LFT)</div>
+<div class="box info"><span class="box-icon">ℹ️</span>En 2023 se reformó el Art. 76 LFT duplicando los días mínimos de vacaciones. Esta reforma sigue vigente en 2026.</div>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Año de servicio</th><th>Días de vacaciones (mínimo)</th><th>Diferencia vs anterior</th></tr></thead>
+<tbody>
+<tr><td>1° año</td><td class="bold green">12 días</td><td>+6 días (antes 6)</td></tr>
+<tr><td>2° año</td><td class="bold green">14 días</td><td>+6 días (antes 8)</td></tr>
+<tr><td>3° año</td><td class="bold green">16 días</td><td>+6 días (antes 10)</td></tr>
+<tr><td>4° año</td><td class="bold green">18 días</td><td>+6 días (antes 12)</td></tr>
+<tr><td>5° año</td><td class="bold green">20 días</td><td>+6 días (antes 14)</td></tr>
+<tr><td>6° al 10° año</td><td class="bold">+2 días por año adicional</td><td>Se mantiene progresión</td></tr>
+<tr><td>11° al 15° año</td><td class="bold">+2 días cada 5 años</td><td>Desde los 30 días</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Prima Vacacional (Art. 80 LFT)</div>
+<p>La prima vacacional mínima es el <strong>25%</strong> del salario correspondiente a los días de vacaciones. Muchas empresas otorgan el <strong>100%</strong> como prestación superior.</p>
+
+<div class="formula">
+<span class="hl">Prima Vacacional =</span> Días de vacaciones × Salario diario × % prima<br><br>
+Ejemplo: 12 días × $500 × 25% = <span class="gr">$1,500.00</span><br><br>
+<span class="hl">Exento ISR:</span> 15 días UMA = $117.31 × 15 = <span class="gr">$1,759.65</span><br>
+<span class="gr">$1,500 &lt; $1,759.65 → TODA la prima está exenta de ISR</span>
+</div>
+
+<div class="sec-h">Ejemplo Nómina con Aguinaldo</div>
+<div class="calc-box">
+<div class="calc-head">📊 Nómina Diciembre con Aguinaldo — Carlos Mendoza ($700/día)</div>
+<div class="calc-body">
+<div class="calc-row"><span class="lbl">Sueldo quincenal (15 días)</span><span class="val">$10,500.00</span></div>
+<div class="calc-row add"><span class="lbl">Aguinaldo (15 días = $10,500)</span><span class="val">$10,500.00</span></div>
+<div class="calc-row subtotal"><span class="lbl">Total percepciones brutas</span><span class="val">$21,000.00</span></div>
+<div class="calc-row"><span class="lbl">Exento aguinaldo (30 días UMA)</span><span class="val" style="color:var(--green)">$3,394.20</span></div>
+<div class="calc-row subtotal"><span class="lbl">Base gravable ISR ($21,000 − $3,394.20)</span><span class="val">$17,605.80</span></div>
+<div class="calc-row deduct"><span class="lbl">ISR quincenal aproximado</span><span class="val">−$2,418.00</span></div>
+<div class="calc-row deduct"><span class="lbl">IMSS obrero</span><span class="val">−$504.00</span></div>
+<div class="calc-row net"><span class="lbl">NETO A PAGAR</span><span class="val">$18,078.00</span></div>
+</div>
+</div>
+
+<div class="quiz" data-q="9">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuántos días de vacaciones mínimos le corresponden a un trabajador en su primer año según la LFT (reforma vigente 2026)?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> 6 días</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> 12 días</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> 15 días</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> 10 días</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(8)">← Previsión Social</button>
+  <button class="btn btn-primary" onclick="goTo(10)">Siguiente: Horas Extra →</button>
+</div>
+`
+  },
+
+  // --- M10 ---
+  {
+    icon:"⏰", title:"Horas Extra y Días Festivos",
+    tag:"Cálculos especiales", ref:"Art. 65–68, 74–75 LFT · Art. 93 fr. I LISR",
+    desc:"Cálculo correcto de tiempo extra, prima dominical, días festivos e ISR.",
+    html: `
+<div class="sec-h">Horas Extra — Tipos y Pagos</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo</th><th>Límite</th><th>Pago (% adicional)</th><th>Exento ISR</th></tr></thead>
+<tbody>
+<tr><td class="bold">H.E. en jornada diurna (primeras 9 hrs/sem)</td><td>3 hrs/día, máx 9/semana</td><td class="bold">+100% del salario</td><td class="green">50% exento hasta 5 SM semanales</td></tr>
+<tr><td class="bold">H.E. que excedan las 9 hrs/semana</td><td>Sin límite (incumplimiento legal)</td><td class="red bold">+200% del salario</td><td class="red">Sin exención</td></tr>
+<tr><td class="bold">H.E. en día de descanso</td><td>—</td><td class="bold">Doble salario adicional</td><td class="green">50% exento hasta 5 SM</td></tr>
+<tr><td class="bold">H.E. en día festivo trabajado</td><td>—</td><td class="red bold">Triple salario (base + 200%)</td><td class="green">50% exento hasta 5 SM</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Cálculo de Exención ISR en Horas Extra</div>
+<div class="formula">
+<span class="hl">Exención ISR H.E. (Art. 93 fr. I LISR):</span><br>
+Límite exento semanal = 5 × Salario mínimo diario × días semana<br>
+= 5 × $315.04 = <span class="gr">$1,575.20 por semana</span><br><br>
+<span class="cm">La exención aplica sobre el 50% del pago de H.E.</span><br>
+Si el 50% de H.E. excede $1,575.20/semana → el excedente es gravado<br><br>
+Ejemplo: 6 horas extra en semana, salario $200/hr<br>
+Pago H.E. = 6 × $200 = $1,200.00 (el doble del regular $100/hr extra)<br>
+Parte extra = $600.00 (100% adicional)<br>
+50% exento = $300 → Menor a $1,575.20 → <span class="gr">Todo exento</span>
+</div>
+
+<div class="sec-h">Días Festivos Obligatorios (Art. 74 LFT)</div>
+<div class="tag-row">
+<span class="tag">1° enero — Año Nuevo</span>
+<span class="tag">Primer lunes feb — Constitución</span>
+<span class="tag">Tercer lunes mar — Natalicio Juárez</span>
+<span class="tag">1° mayo — Día del Trabajo</span>
+<span class="tag">16 septiembre — Independencia</span>
+<span class="tag">Tercer lunes nov — Revolución</span>
+<span class="tag">1° diciembre (cada 6 años)</span>
+<span class="tag">25 diciembre — Navidad</span>
+</div>
+
+<div class="sec-h">Prima Dominical (Art. 71 LFT)</div>
+<p>Si el trabajador labora en su día de descanso (generalmente domingo), tiene derecho a una <strong>prima dominical del 25%</strong> sobre el salario regular + pago doble por el día trabajado.</p>
+
+<div class="formula">
+<span class="hl">Día de descanso trabajado =</span><br>
+  Salario del día (regular) + Doble del salario (200% adicional)<br>
+  Total = 3× el salario diario<br><br>
+<span class="hl">Prima dominical =</span> 25% adicional del salario diario<br>
+<span class="cm">Se paga aunque NO se trabaje el domingo (por convenio colectivo en muchas empresas)</span><br><br>
+<span class="hl">Exento ISR prima dominical:</span> 1 SM diario = $315.04<br>
+Excedente: gravado
+</div>
+
+<div class="calc-box">
+<div class="calc-head">📊 Trabajador que laboró domingo y tiene H.E. — $400/día base</div>
+<div class="calc-body">
+<div class="calc-row"><span class="lbl">Sueldo semana (6 días × $400)</span><span class="val">$2,400.00</span></div>
+<div class="calc-row add"><span class="lbl">Domingo trabajado (día + 200% adicional = $400 + $800)</span><span class="val">$1,200.00</span></div>
+<div class="calc-row add"><span class="lbl">Prima dominical (25% × $400)</span><span class="val">$100.00</span></div>
+<div class="calc-row add"><span class="lbl">Horas extra (4 hrs × $400/8hrs × 200%)</span><span class="val">$400.00</span></div>
+<div class="calc-row subtotal"><span class="lbl">Total percepciones</span><span class="val">$4,100.00</span></div>
+<div class="calc-row"><span class="lbl">Exento: primo dominical (hasta $315.04)</span><span class="val" style="color:var(--green)">$100.00 (total exento)</span></div>
+<div class="calc-row"><span class="lbl">Exento H.E.: 50% = $200 (menor a $1,575.20)</span><span class="val" style="color:var(--green)">$200.00 exento</span></div>
+<div class="calc-row deduct"><span class="lbl">Base gravable ISR</span><span class="val">$3,800.00</span></div>
+</div>
+</div>
+
+<div class="quiz" data-q="10">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuánto se paga en total por un día festivo trabajado según la LFT?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> El doble del salario diario (2×)</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> El triple del salario diario (3× = salario base + 200% adicional)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> El salario normal más 25% de prima</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Solo el salario normal si el trabajador acepta trabajarlo</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(9)">← Aguinaldo</button>
+  <button class="btn btn-primary" onclick="goTo(11)">Siguiente: Nómina Completa →</button>
+</div>
+`
+  },
+
+  // --- M11 ---
+  {
+    icon:"🧾", title:"Nómina Completa — Caso Práctico",
+    tag:"Práctica integral", ref:"Todos los conceptos anteriores",
+    desc:"Cálculo end-to-end de una nómina quincenal con ISR, IMSS, INFONAVIT y CFDI.",
+    html: `
+<div class="sec-h">Caso Práctico: Nómina Quincenal Completa</div>
+<p><strong>Datos del trabajador:</strong> Luis Hernández. Empresa: Comercializadora ABC S.A. de C.V. Cargo: Analista. Salario mensual: $18,000. SBC diario: $700 (integrado). Antigüedad: 3 años. Prima riesgo: Clase I (0.54355%). Tiene crédito INFONAVIT: $800/quincena. Fondo de ahorro 6% (aportación trabajador = aportación patrón). Vales de despensa: $1,200/quincena.</p>
+
+<div class="calc-box">
+<div class="calc-head">📊 NÓMINA QUINCENAL — Luis Hernández (Quincena Agosto 2026)</div>
+<div class="calc-body">
+<div class="calc-row subtotal"><span class="lbl">PERCEPCIONES</span><span class="val"></span></div>
+<div class="calc-row add"><span class="lbl">Sueldo quincenal (15 días × $600)</span><span class="val">$9,000.00</span></div>
+<div class="calc-row add"><span class="lbl">Vales de despensa ($1,200 — exentos: $713.25)</span><span class="val">$1,200.00</span></div>
+<div class="calc-row add"><span class="lbl">Fondo de ahorro patrón (6% × $9,000)</span><span class="val">$540.00</span></div>
+<div class="calc-row subtotal"><span class="lbl">Total percepciones brutas</span><span class="val">$10,740.00</span></div>
+
+<div class="calc-row subtotal"><span class="lbl">BASE GRAVABLE ISR</span><span class="val"></span></div>
+<div class="calc-row"><span class="lbl">Sueldo gravable</span><span class="val">$9,000.00</span></div>
+<div class="calc-row"><span class="lbl">Excedente vales despensa ($1,200 − $713.25)</span><span class="val">$486.75</span></div>
+<div class="calc-row deduct"><span class="lbl">Fondo ahorro (exento: 6% &lt; 13%)</span><span class="val" style="color:var(--green)">Exento</span></div>
+<div class="calc-row total"><span class="lbl">Base gravable mensual equivalente</span><span class="val">$19,023.72</span></div>
+
+<div class="calc-row subtotal"><span class="lbl">CÁLCULO ISR MENSUAL (tabla Renglón 6)</span><span class="val"></span></div>
+<div class="calc-row"><span class="lbl">Límite inferior $15,487.72 — Cuota fija $1,640.18</span><span class="val"></span></div>
+<div class="calc-row"><span class="lbl">Excedente: $19,023.72 − $15,487.72 = $3,536.00</span><span class="val"></span></div>
+<div class="calc-row"><span class="lbl">Marginal: $3,536 × 21.36%</span><span class="val">$755.29</span></div>
+<div class="calc-row"><span class="lbl">ISR mensual: $1,640.18 + $755.29</span><span class="val">$2,395.47</span></div>
+<div class="calc-row"><span class="lbl">Subsidio al empleo (>$7,382 = $0)</span><span class="val">$0.00</span></div>
+<div class="calc-row deduct"><span class="lbl">ISR quincenal (÷2)</span><span class="val">−$1,197.74</span></div>
+
+<div class="calc-row subtotal"><span class="lbl">DEDUCCIONES</span><span class="val"></span></div>
+<div class="calc-row deduct"><span class="lbl">IMSS obrero quincenal</span><span class="val">−$336.40</span></div>
+<div class="calc-row deduct"><span class="lbl">ISR quincenal</span><span class="val">−$1,197.74</span></div>
+<div class="calc-row deduct"><span class="lbl">Fondo de ahorro trabajador (6% × $9,000)</span><span class="val">−$540.00</span></div>
+<div class="calc-row deduct"><span class="lbl">Crédito INFONAVIT</span><span class="val">−$800.00</span></div>
+<div class="calc-row total"><span class="lbl">TOTAL DEDUCCIONES</span><span class="val">$2,874.14</span></div>
+
+<div class="calc-row net"><span class="lbl">NETO A PAGAR AL TRABAJADOR</span><span class="val">$7,865.86</span></div>
+
+<div class="calc-row subtotal"><span class="lbl">COSTO PATRONAL (adicional)</span><span class="val"></span></div>
+<div class="calc-row"><span class="lbl">IMSS cuotas patronales quincenales</span><span class="val">$3,122.58 ÷ 2 = $1,561.29</span></div>
+<div class="calc-row"><span class="lbl">INFONAVIT aportación (5% × $10,500 SBC men.÷2)</span><span class="val">$262.50</span></div>
+<div class="calc-row"><span class="lbl">Fondo ahorro patrón</span><span class="val">$540.00</span></div>
+<div class="calc-row total"><span class="lbl">COSTO TOTAL EMPLEADO (nómina + obligaciones)</span><span class="val">$12,229.65/quincena</span></div>
+</div>
+</div>
+
+<div class="quiz" data-q="11">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">El costo real del empleado para la empresa incluye:</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> Solo el salario neto que recibe el trabajador</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">B</span> Solo el salario bruto sin deducciones</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">C</span> Salario bruto + cuotas patronales IMSS + INFONAVIT + prestaciones patronales</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Salario + solo IMSS patronal</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(10)">← Horas Extra</button>
+  <button class="btn btn-primary" onclick="goTo(12)">Siguiente: Software Nómina →</button>
+</div>
+`
+  },
+
+  // --- M12 ---
+  {
+    icon:"🖥️", title:"Software de Nómina en México",
+    tag:"Herramientas", ref:"SAT CFDI Nómina 1.2 · IMSS IDSE · INFONAVIT",
+    desc:"Sistemas más usados: CONTPAQi, Aspel NOI, Microsip, SAP, trámites digitales.",
+    html: `
+<div class="sec-h">Panorama del Software de Nómina en México</div>
+<p>Un sistema de nómina en México debe estar <strong>certificado para emitir CFDI de nómina</strong> con el complemento 1.2 del SAT, integrarse con IMSS (IDSE/SUA/SIPARE) e INFONAVIT, y mantener las tablas fiscales actualizadas automáticamente.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Sistema</th><th>Mercado objetivo</th><th>Módulo nómina</th><th>Highlight</th></tr></thead>
+<tbody>
+<tr><td class="bold">CONTPAQi Nóminas</td><td>PyME — Grande</td><td>✅ Completo</td><td>Líder de mercado México, CFDI integrado, IDSE automático</td></tr>
+<tr><td class="bold">Aspel NOI</td><td>PyME</td><td>✅ Completo</td><td>Fácil de usar, precio accesible, muy extendido en PyMES</td></tr>
+<tr><td class="bold">Microsip Nóminas</td><td>PyME</td><td>✅ Completo</td><td>ERP mexicano, buena integración contable</td></tr>
+<tr><td class="bold">SAP HCM / SuccessFactors</td><td>Corporativo</td><td>✅ Enterprise</td><td>Multinacionales, parametrizable, costo elevado</td></tr>
+<tr><td class="bold">Oracle HCM</td><td>Corporativo</td><td>✅ Enterprise</td><td>Cloud, multinacionales, integración total RRHH</td></tr>
+<tr><td class="bold">Worky / Kintai</td><td>Startup / PYME</td><td>✅ Cloud</td><td>100% en la nube, onboarding digital, portal empleado</td></tr>
+<tr><td class="bold">Nominex</td><td>Contador independiente</td><td>✅ Básico</td><td>Económico, para despachos contables</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Funciones Obligatorias de un Sistema de Nómina MX</div>
+<div class="tag-row">
+<span class="tag blue">CFDI Nómina 1.2</span>
+<span class="tag blue">Timbrado SAT</span>
+<span class="tag green">ISR Art. 96 LISR</span>
+<span class="tag green">Subsidio al empleo</span>
+<span class="tag green">Cálculo IMSS</span>
+<span class="tag green">SBC automático</span>
+<span class="tag yellow">IDSE / Movimientos afiliatorios</span>
+<span class="tag yellow">SUA / SIPARE</span>
+<span class="tag yellow">INFONAVIT créditos</span>
+<span class="tag red">Prima de riesgo</span>
+<span class="tag red">PTU</span>
+<span class="tag red">Finiquitos / Liquidaciones</span>
+<span class="tag">Historial nominas</span>
+<span class="tag">Recibo de nómina digital</span>
+</div>
+
+<div class="sec-h">Portales Oficiales — URLs Clave</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Sistema / Portal</th><th>URL</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td class="bold">IDSE — IMSS</td><td class="mono">idse.imss.gob.mx</td><td>Movimientos afiliatorios (altas, bajas, mod. salarial)</td></tr>
+<tr><td class="bold">SIPARE — IMSS/INFONAVIT</td><td class="mono">sipare.imss.gob.mx</td><td>Líneas de captura y pago bimestral</td></tr>
+<tr><td class="bold">Portal Empresarial INFONAVIT</td><td class="mono">empresas.infonavit.org.mx</td><td>Consulta créditos, avisos retención, pagos</td></tr>
+<tr><td class="bold">FONACOT Empresa</td><td class="mono">fonacot.gob.mx</td><td>Afiliación empresa, descuentos créditos trabajadores</td></tr>
+<tr><td class="bold">SAT — Portal Contribuyentes</td><td class="mono">sat.gob.mx</td><td>Declaraciones, buzón tributario, constancias</td></tr>
+<tr><td class="bold">IMSS Escritorio Virtual</td><td class="mono">escritoriovirtual.imss.gob.mx</td><td>Alternativa al IDSE, consultas IMSS</td></tr>
+<tr><td class="bold">Verificamex / CURP</td><td class="mono">curp.sep.gob.mx</td><td>Validación de CURP para altas en IMSS</td></tr>
+</tbody>
+</table></div>
+
+<div class="box tip"><span class="box-icon">💡</span>La mayoría de software como CONTPAQi y Aspel NOI se conectan directamente con el PAC (Proveedor Autorizado de Certificación) para el timbrado del CFDI de nómina. Los PACs más usados son: Finkok, SAT-MX (Edicom), SW Sapien.</div>
+
+<div class="quiz" data-q="12">
+<div class="quiz-label">// Pregunta de verificación</div>
+<div class="quiz-q">¿Cuál portal se usa para realizar movimientos afiliatorios (altas y bajas) ante el IMSS?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> SIPARE</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> IDSE (idse.imss.gob.mx)</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Portal Empresarial INFONAVIT</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> FONACOT</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(11)">← Nómina Completa</button>
+  <button class="btn btn-primary" onclick="goTo(13)">Módulo final: Operaciones Comunes →</button>
+</div>
+`
+  },
+
+  // --- M13 ---
+  {
+    icon:"🔧", title:"Operaciones Comunes y Errores Frecuentes",
+    tag:"Operativo", ref:"Guía práctica 2026",
+    desc:"Incapacidades, retenciones especiales, ajuste anual, errores más comunes y multas.",
+    html: `
+<div class="sec-h">Incapacidades del IMSS</div>
+<p>Cuando un trabajador es incapacitado, el IMSS paga el <strong>subsidio por incapacidad</strong>. El patrón actúa como intermediario y a veces debe hacer el pago adelantado.</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo incapacidad</th><th>Artículo LSS</th><th>¿Quién paga?</th><th>Monto</th><th>Desde cuándo</th></tr></thead>
+<tbody>
+<tr><td class="bold">Enfermedad general</td><td class="mono">Art. 96–98</td><td>IMSS (patrón adelanta)</td><td>60% del SBC los primeros 3 días; 100% del día 4 en adelante</td><td>Día 4 de incapacidad</td></tr>
+<tr><td class="bold">Riesgo de trabajo</td><td class="mono">Art. 58</td><td>IMSS</td><td>100% del SBC desde el 1er día</td><td>Día 1</td></tr>
+<tr><td class="bold">Maternidad</td><td class="mono">Art. 101</td><td>IMSS</td><td>100% del SBC por 84 días (42 prenatal + 42 postnatal)</td><td>42 días antes del parto</td></tr>
+<tr><td class="bold">Paternidad</td><td class="mono">Art. 140-B LSS</td><td>IMSS</td><td>100% del SBC por 5 días</td><td>Nacimiento / adopción</td></tr>
+</tbody>
+</table></div>
+
+<div class="box warn"><span class="box-icon">⚠️</span>Los primeros <strong>3 días de incapacidad por enfermedad general</strong> son cubiertos por el patrón (no por el IMSS). Muchos patrones los cuentan como "días de espera" y no los pagan; sin embargo, por contrato colectivo o política interna, muchos sí los cubren al 100%.</div>
+
+<div class="sec-h">Retenciones Especiales — Tabla Resumen</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Descuento</th><th>Base</th><th>¿Pre o Post-ISR?</th><th>Límite</th></tr></thead>
+<tbody>
+<tr><td class="bold">IMSS obrero</td><td>SBC mensual</td><td>Pre-ISR</td><td>SBC máx. 25 UMAs</td></tr>
+<tr><td class="bold">Fondo de ahorro</td><td>% sobre salario</td><td>Pre-ISR (si cumple)</td><td>13% salario</td></tr>
+<tr><td class="bold">Pensión alimenticia</td><td>Salario neto*</td><td>Post-ISR / IMSS</td><td>Según resolución judicial</td></tr>
+<tr><td class="bold">Crédito INFONAVIT</td><td>Quincena</td><td>Post-ISR</td><td>No puede dejar sin SM</td></tr>
+<tr><td class="bold">FONACOT</td><td>Mensual fijo</td><td>Post-ISR</td><td>Máx. 30% del neto</td></tr>
+<tr><td class="bold">Préstamos empresa</td><td>Convenido</td><td>Post-ISR</td><td>No puede dejar sin SM (Art. 110 LFT)</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Errores Más Frecuentes en Nómina</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>#</th><th>Error</th><th>Consecuencia</th><th>Cómo evitarlo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Alta tardía en IMSS</td><td class="red">Capitales constitutivos + multa hasta 350 UMAs</td><td>Alta IDSE el mismo día del ingreso</td></tr>
+<tr><td>2</td><td>SBC mal integrado</td><td class="red">Diferencias de cuotas IMSS + multas</td><td>Revisar Art. 27 LSS y Art. 84 LFT</td></tr>
+<tr><td>3</td><td>No timbrar CFDI nómina</td><td class="red">Gasto no deducible para ISR empresarial</td><td>Timbrar antes del último día del mes</td></tr>
+<tr><td>4</td><td>No aplicar subsidio al empleo</td><td class="red">Retención ISR excesiva, multa por no pagar subsidio</td><td>Verificar tabla SE en cada período</td></tr>
+<tr><td>5</td><td>No actualizar tabla ISR anualmente</td><td class="red">Cálculo incorrecto de ISR (sub o sobre-retención)</td><td>Actualizar software en enero de cada año</td></tr>
+<tr><td>6</td><td>No pagar PTU en plazo</td><td class="red">Multa 50–200 UMAs por trabajador + intereses</td><td>Agenda mayo/junio según tipo de persona</td></tr>
+<tr><td>7</td><td>Pagar H.E. al mismo % que normal</td><td class="red">Adeudo salarial, demanda laboral</td><td>H.E. = +100% (primeras 9 hrs/sem)</td></tr>
+<tr><td>8</td><td>No actualizar prima de riesgo IMSS</td><td class="red">Diferencias en cuotas bimestrales</td><td>Presentar actualización SIRT cada enero</td></tr>
+</tbody>
+</table></div>
+
+<div class="sec-h">Checklist Mensual del Administrador de Nómina</div>
+<div class="formula">
+<span class="hl">MENSUAL:</span><br>
+<span class="gr">✅ Procesar nóminas (quincenal o semanal según empresa)</span><br>
+<span class="gr">✅ Timbrar CFDI de nómina (antes del último día del mes)</span><br>
+<span class="gr">✅ Retener y declarar ISR al SAT (día 17 del mes siguiente)</span><br>
+<span class="gr">✅ Registrar movimientos afiliatorios IMSS en IDSE</span><br>
+<span class="gr">✅ Verificar tabla ISR, subsidio y UMA vigentes</span><br><br>
+<span class="hl">BIMESTRAL:</span><br>
+<span class="gr">✅ Liquidar cuotas IMSS-INFONAVIT en SIPARE (día 17)</span><br>
+<span class="gr">✅ Actualizar SBCs modificados en SUA</span><br><br>
+<span class="hl">ANUAL:</span><br>
+<span class="gr">✅ Actualizar tabla ISR, UMA, SM y prima de riesgo (enero)</span><br>
+<span class="gr">✅ Pagar PTU (mayo personas morales / junio personas físicas)</span><br>
+<span class="gr">✅ Ajuste anual de ISR (febrero)</span><br>
+<span class="gr">✅ Expedición de constancias de percepciones y retenciones (feb)</span><br>
+<span class="gr">✅ Actualizar días de vacaciones según tabla LFT</span>
+</div>
+
+<div class="quiz" data-q="13">
+<div class="quiz-label">// Pregunta final</div>
+<div class="quiz-q">¿Cuál es la consecuencia principal de no timbrar el CFDI de nómina?</div>
+<div class="quiz-opts">
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">A</span> Multa directa al trabajador</div>
+  <div class="quiz-opt" data-c="true"><span class="quiz-letter">B</span> El gasto de nómina no es deducible para ISR empresarial</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">C</span> Se invalida el pago de cuotas al IMSS</div>
+  <div class="quiz-opt" data-c="false"><span class="quiz-letter">D</span> Solo genera un requerimiento informativo del SAT</div>
+</div>
+<div class="quiz-fb"></div>
+</div>
+
+<div class="nav-row">
+  <button class="btn btn-outline" onclick="goTo(12)">← Software</button>
+  <button class="btn btn-accent" onclick="completeCourse()">🎓 Completar Curso</button>
+</div>
+`
+  }
+];
+
+// ============================================================
+// STATE & RENDER
+// ============================================================
+let visited = new Set();
+let current = null;
+
+function buildNav() {
+  const navList = document.getElementById('navList');
+  const welcomeGrid = document.getElementById('welcomeGrid');
+  const moduleArea = document.getElementById('moduleArea');
+
+  modules.forEach((m, i) => {
+    // Nav item
+    const ni = document.createElement('div');
+    ni.className = 'nav-item';
+    ni.id = `nav-${i}`;
+    ni.innerHTML = `<span class="nav-icon">${m.icon}</span><span style="flex:1;line-height:1.3">${m.title}</span><span class="nav-num">${String(i+1).padStart(2,'0')}</span>`;
+    ni.onclick = () => goTo(i);
+    navList.appendChild(ni);
+
+    // Welcome card
+    const wc = document.createElement('div');
+    wc.className = 'welcome-card';
+    wc.innerHTML = `<div class="wc-icon">${m.icon}</div><div class="wc-num">MÓDULO ${String(i+1).padStart(2,'0')} · ${m.tag}</div><div class="wc-title">${m.title}</div><div class="wc-desc">${m.desc}</div>`;
+    wc.onclick = () => goTo(i);
+    welcomeGrid.appendChild(wc);
+
+    // Module content div
+    const mc = document.createElement('div');
+    mc.className = 'module-content';
+    mc.id = `mod-${i}`;
+    mc.innerHTML = `
+      <div class="mod-header">
+        <div class="mod-icon-box">${m.icon}</div>
+        <div class="mod-meta">
+          <div class="mod-tag">MÓDULO ${String(i+1).padStart(2,'0')} · ${m.tag}</div>
+          <div class="mod-title">${m.title}</div>
+          <div class="mod-lft-ref">${m.ref}</div>
+        </div>
+      </div>
+      ${m.html}
+    `;
+    moduleArea.appendChild(mc);
+  });
+}
+
+function goTo(i) {
+  // Hide welcome
+  document.getElementById('welcomeScreen').style.display = 'none';
+
+  // Deactivate all
+  document.querySelectorAll('.module-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+  // Activate
+  document.getElementById(`mod-${i}`).classList.add('active');
+  document.getElementById(`nav-${i}`).classList.add('active');
+
+  // Track
+  visited.add(i);
+  current = i;
+  updateProgress();
+  attachQuizHandlers();
+
+  // Scroll top
+  window.scrollTo({ top: document.querySelector('.layout').offsetTop - 20, behavior: 'smooth' });
+}
+
+function showHome() {
+  document.getElementById('welcomeScreen').style.display = 'block';
+  document.querySelectorAll('.module-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-home').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const pct = Math.round((visited.size / modules.length) * 100);
+  document.getElementById('spFill').style.width = pct + '%';
+  document.getElementById('spPct').textContent = pct + '%';
+
+  // Update nav dots
+  document.querySelectorAll('.nav-item[id^="nav-"]').forEach((el, idx) => {
+    if (idx < modules.length) {
+      if (visited.has(idx) && idx !== current) el.classList.add('visited');
+    }
+  });
+}
+
+function attachQuizHandlers() {
+  document.querySelectorAll('.quiz:not([data-bound])').forEach(quiz => {
+    quiz.dataset.bound = '1';
+    quiz.querySelectorAll('.quiz-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (quiz.dataset.answered) return;
+        quiz.dataset.answered = '1';
+        const correct = opt.dataset.c === 'true';
+        opt.classList.add(correct ? 'correct' : 'wrong');
+        if (!correct) {
+          quiz.querySelectorAll('.quiz-opt').forEach(o => { if (o.dataset.c === 'true') o.classList.add('correct'); });
+        }
+        const fb = quiz.querySelector('.quiz-fb');
+        fb.textContent = correct ? '✅ ¡Correcto! Muy bien.' : '❌ Respuesta incorrecta. Revisa la respuesta en verde.';
+        fb.className = `quiz-fb show ${correct ? 'ok' : 'fail'}`;
+      });
+    });
+  });
+}
+
+// ============================================================
+// ISR CALCULATOR
+// ============================================================
+const ISR_TABLE = [
+  {li:0.01, ls:746.04, cf:0, pct:0.0192},
+  {li:746.05, ls:6332.05, cf:14.32, pct:0.064},
+  {li:6332.06, ls:11128.01, cf:371.83, pct:0.1088},
+  {li:11128.02, ls:12935.82, cf:893.63, pct:0.16},
+  {li:12935.83, ls:15487.71, cf:1182.88, pct:0.1792},
+  {li:15487.72, ls:31236.49, cf:1640.18, pct:0.2136},
+  {li:31236.50, ls:49233.00, cf:5004.12, pct:0.2352},
+  {li:49233.01, ls:93993.90, cf:9236.89, pct:0.30},
+  {li:93993.91, ls:125325.20, cf:22665.17, pct:0.32},
+  {li:125325.21, ls:375975.61, cf:32691.18, pct:0.34},
+  {li:375975.62, ls:Infinity, cf:117912.32, pct:0.35}
+];
+
+const SE_TABLE = [
+  {max:1768.96, se:407.02},
+  {max:2653.38, se:406.83},
+  {max:3472.84, se:406.62},
+  {max:3537.87, se:392.77},
+  {max:4446.15, se:382.46},
+  {max:4717.18, se:354.23},
+  {max:5335.42, se:324.87},
+  {max:6224.67, se:294.63},
+  {max:7113.90, se:253.54},
+  {max:7382.33, se:217.61},
+  {max:Infinity, se:0}
+];
+
+function fmt(n) {
+  return n < 0 ? '−$' + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+    : '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function calcISR() {
+  const base = parseFloat(document.getElementById('isrInput').value);
+  const res = document.getElementById('isrResult');
+  if (!base || base <= 0) { res.classList.remove('show'); return; }
+
+  const row = ISR_TABLE.find(r => base >= r.li && base <= r.ls) || ISR_TABLE[ISR_TABLE.length-1];
+  const exc = base - row.li;
+  const marg = exc * row.pct;
+  const isr = row.cf + marg;
+  const seRow = SE_TABLE.find(r => base <= r.max);
+  const se = seRow ? seRow.se : 0;
+  const retencion = Math.max(0, isr - se);
+  const neto = base - retencion;
+
+  document.getElementById('r-base').textContent = fmt(base);
+  document.getElementById('r-li').textContent = fmt(row.li);
+  document.getElementById('r-exc').textContent = fmt(exc);
+  document.getElementById('r-pct').textContent = (row.pct * 100).toFixed(2) + '%';
+  document.getElementById('r-marg').textContent = fmt(marg);
+  document.getElementById('r-cf').textContent = fmt(row.cf);
+  document.getElementById('r-isr').textContent = fmt(isr);
+  document.getElementById('r-sub').textContent = '−' + fmt(se);
+  document.getElementById('r-ret').textContent = fmt(retencion);
+  document.getElementById('r-net').textContent = fmt(neto);
+  res.classList.add('show');
+}
+
+function completeCourse() {
+  modules.forEach((_, i) => visited.add(i));
+  updateProgress();
+
+  document.getElementById('welcomeScreen').style.display = 'none';
+  document.querySelectorAll('.module-content').forEach(el => el.classList.remove('active'));
+
+  const fin = document.createElement('div');
+  fin.className = 'module-content active';
+  fin.innerHTML = `
+    <div style="text-align:center; padding:60px 20px;">
+      <div style="font-size:4rem; margin-bottom:16px;">🎓</div>
+      <h2 style="font-size:2rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:12px;">¡Curso Completado!</h2>
+      <p style="color:var(--text2); max-width:520px; margin:0 auto 28px; line-height:1.7;">
+        Has dominado el ciclo completo de nómina en México 2026: desde la LFT y el marco legal hasta ISR, IMSS, INFONAVIT, finiquitos, PTU, sistemas IDSE/SUA/SIPARE y operaciones cotidianas.
+      </p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:32px;">
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 22px; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:800; color:var(--accent)">14/14</div>
+          <div style="font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.1em; margin-top:3px">Módulos</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 22px; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:800; color:var(--accent2)">100%</div>
+          <div style="font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.1em; margin-top:3px">Completado</div>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 22px; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:800; color:var(--accent3)">2026</div>
+          <div style="font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.1em; margin-top:3px">Actualizado</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="showHome()">Repasar desde el inicio</button>
+    </div>
+  `;
+  document.getElementById('moduleArea').appendChild(fin);
+  window.scrollTo({ top: document.querySelector('.layout').offsetTop, behavior: 'smooth' });
+}
+
+// INIT
+buildNav();
+showHome();
+</script>
+</body>
+</html>
